@@ -279,7 +279,7 @@ const STORAGE_FILTER = 'courses_filter';
 
     // ---------- دوال التحكم بالمودالات ----------
     function lockScroll() { document.body.classList.add('no-scroll'); }
-    function unlockScroll() {
+    function unlockScroll() { 
       if (openCoursesModal.style.display === 'flex' || searchModal.style.display === 'flex' || confirmModal.style.display === 'flex') {
         document.body.classList.add('no-scroll');
       } else {
@@ -509,7 +509,7 @@ const STORAGE_FILTER = 'courses_filter';
           }).join('');
 
           const hasVisibleDependents = getVisibleDependentsCount(course.code) > 0;
-          const openBtnHTML = hasVisibleDependents ?
+          const openBtnHTML = hasVisibleDependents ? 
             `<button class="open-courses-btn" data-code="${escapeHTML(course.code)}">يفتح</button>` : '';
 
           html += `
@@ -1108,7 +1108,7 @@ const STORAGE_FILTER = 'courses_filter';
       return `<li class="remaining-course-item" role="button" tabindex="0" title="${escapeHTML(tooltip)}" onclick="goToReminderCourse(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToReminderCourse(this);}" data-year="${c.year}" data-term="${c.term}" data-dept="${escapeHTML(c.dept)}" data-code="${escapeHTML(c.code)}" data-completion-key="${escapeHTML(c.completionKey)}">
         <span class="remaining-main">
           <span class="remaining-status ${statusClass}" title="${escapeHTML(tooltip)}" aria-label="${escapeHTML(statusText)}"></span>
-          <span class="remaining-name">${escapeHTML(c.name)} <span style="font-size:12px;color:#77718f;">(${escapeHTML(c.english)})</span></span>
+          <span class="remaining-name">${escapeHTML(c.name)} <span style="font-size:12px;color:#64748b;">(${escapeHTML(c.english)})</span></span>
         </span>
         <span class="remaining-code">${escapeHTML(c.code)}</span>
       </li>`;
@@ -1159,7 +1159,7 @@ const STORAGE_FILTER = 'courses_filter';
       const yn=['','الأولى','الثانية','الثالثة','الرابعة'];
       for(let y=1;y<=4;y++){
         const f=years[y].first, s=years[y].second, t=f.length+s.length;
-        html+=`<div class="year-reminder"><div class="year-header" onclick="toggleReminderYear(this)"><span>الفرقة ${yn[y]} (${t} مادة متبقية)</span><span class="arrow">▼</span></div><div class="year-body-wrapper"><div class="year-body">${t===0?'<p style="color:#35c9a5;">مكتملة</p>':`${f.length?`<div class="term-separator">ترم أول</div><ul class="remaining-list">${f.map(renderRemainingCourse).join('')}</ul>`:''}${s.length?`<div class="term-separator">ترم ثاني</div><ul class="remaining-list">${s.map(renderRemainingCourse).join('')}</ul>`:''}`}</div></div></div>`;
+        html+=`<div class="year-reminder"><div class="year-header" onclick="toggleReminderYear(this)"><span>الفرقة ${yn[y]} (${t} مادة متبقية)</span><span class="arrow">▼</span></div><div class="year-body-wrapper"><div class="year-body">${t===0?'<p style="color:#10b981;">مكتملة</p>':`${f.length?`<div class="term-separator">ترم أول</div><ul class="remaining-list">${f.map(renderRemainingCourse).join('')}</ul>`:''}${s.length?`<div class="term-separator">ترم ثاني</div><ul class="remaining-list">${s.map(renderRemainingCourse).join('')}</ul>`:''}`}</div></div></div>`;
       }
       reminderContainer.innerHTML=html;
     }

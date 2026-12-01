@@ -1,8 +1,8 @@
 const countersConfig = [
-    { id: 'courses', title: 'زيارات المقررات', icon: 'fa-book-open', color: '#7c5cff', url: '/courses' },
-    { id: 'qa', title: 'زيارات سؤال وجواب', icon: 'fa-comments', color: '#35c9a5', url: '/qa' },
-    { id: 'users', title: 'عمليات بحث الطلاب', icon: 'fa-magnifying-glass', color: '#d99f35', url: '/' },
-    { id: 'gpa', title: 'استخدام حاسبة المعدل', icon: 'fa-calculator', color: '#9b7cff', url: '/gpa' }
+    { id: 'courses', title: 'زيارات المقررات', icon: 'fa-book-open', color: '#3b82f6', url: '/courses' },
+    { id: 'qa', title: 'زيارات سؤال وجواب', icon: 'fa-comments', color: '#10b981', url: '/qa' },
+    { id: 'users', title: 'عمليات بحث الطلاب', icon: 'fa-magnifying-glass', color: '#f59e0b', url: '/' },
+    { id: 'gpa', title: 'استخدام حاسبة المعدل', icon: 'fa-calculator', color: '#8b5cf6', url: '/gpa' }
 ]; // add here New counter
 
     const chartDataStore = {};
@@ -416,7 +416,7 @@ const countersConfig = [
                 pointHoverRadius.push(10);
                 pointBorderWidth.push(3);
             } else {
-                pointBackgroundColor.push('#16152a');
+                pointBackgroundColor.push('#0f172a');
                 pointRadius.push(4);
                 pointHoverRadius.push(7);
                 pointBorderWidth.push(2);
@@ -453,7 +453,7 @@ const countersConfig = [
                     '<div class="stat-value">' + stats.thisHour.toLocaleString('en-US') + '</div>' +
                 '</div>' +
                 '<div class="stat-item" data-tooltip="إجمالي عدد الزيارات منذ بداية الأسبوع الحالي (يبدأ من السبت)">' +
-                    '<div class="stat-label"><i class="fas fa-calendar-week" style="color: #9b7cff"></i> هذا الأسبوع</div>' +
+                    '<div class="stat-label"><i class="fas fa-calendar-week" style="color: #8b5cf6"></i> هذا الأسبوع</div>' +
                     '<div class="stat-value">' + stats.thisWeek.toLocaleString('en-US') + '</div>' +
                 '</div>' +
                 '<div class="stat-item" data-tooltip="متوسط عدد الزيارات اليومية خلال آخر 30 يوماً">' +
@@ -542,7 +542,7 @@ const countersConfig = [
                     tooltip: {
                         position: 'topFixed',
                         caretSize: 7,
-                        backgroundColor: 'rgba(22, 21, 42, 0.95)',
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
                         titleFont: { family: 'Cairo', size: 14, weight: 'bold' },
                         bodyFont: { family: 'Cairo', size: 13, weight: '600' },
                         padding: 10, cornerRadius: 10, displayColors: false,
@@ -568,7 +568,7 @@ const countersConfig = [
                     x: {
                         grid: { display: false },
                         border: { display: false },
-                        ticks: { color: '#77718f', font: { family: 'Cairo', size: 11 }, maxTicksLimit: 8 }
+                        ticks: { color: '#64748b', font: { family: 'Cairo', size: 11 }, maxTicksLimit: 8 }
                     },
                     y: {
                         grid: { color: 'rgba(255, 255, 255, 0.04)' },

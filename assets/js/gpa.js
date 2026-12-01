@@ -66,7 +66,7 @@ let termCounter = 0;
     function saveData() {
         const termsData = [];
         const terms = document.querySelectorAll('.term-card');
-
+        
         terms.forEach(term => {
             const termId = term.id;
             const checkedRadio = term.querySelector(`input[name="mode-${termId}"]:checked`);
@@ -113,13 +113,13 @@ let termCounter = 0;
             if (termsData.length === 0) { addTerm(); return; }
 
             termsData.forEach(tData => {
-                addTerm(false, tData.isExpanded !== false);
-
+                addTerm(false, tData.isExpanded !== false); 
+                
                 const currentId = `term-${termCounter}`;
                 const termDiv = document.getElementById(currentId);
 
                 termDiv.querySelector('.term-header input').value = tData.name;
-
+                
                 const radios = document.getElementsByName(`mode-${currentId}`);
                 radios.forEach(r => { if (r.value === tData.mode) r.checked = true; });
                 termDiv.dataset.currentMode = tData.mode;
@@ -132,12 +132,12 @@ let termCounter = 0;
                     termDiv.querySelector('.failed-subjects-input').value = tData.failedSubjects ?? 0;
                 } else {
                     const list = document.getElementById(`${currentId}-list`);
-                    list.innerHTML = '';
+                    list.innerHTML = ''; 
                     tData.subjects.forEach(sub => {
                         addSubject(currentId, false);
                         const rows = list.querySelectorAll('.subject-row');
                         const lastRow = rows[rows.length - 1];
-
+                        
                         lastRow.querySelector('.subject-name').value = sub.name;
                         if (lastRow.querySelector('.hours-input')) lastRow.querySelector('.hours-input').value = sub.hours ?? 3;
                         if (tData.mode === 'subjects-letter') {
@@ -307,14 +307,14 @@ let termCounter = 0;
 
     function addTerm(shouldSave = true, isExpanded = true) {
         // حماية إضافية: منع تنفيذ الدالة إذا كان وضع الترتيب مفعلاً
-        if (reorderModeEnabled) return;
+        if (reorderModeEnabled) return; 
 
         termCounter++;
         const container = document.getElementById('terms-container');
         const termNumber = container.querySelectorAll('.term-card').length + 1;
         const termId = `term-${termCounter}`;
         const termDiv = document.createElement('div');
-
+        
         termDiv.className = `term-card ${isExpanded ? 'expanded' : ''}`;
         termDiv.id = termId;
         termDiv.dataset.currentMode = 'term-gpa';
@@ -326,7 +326,7 @@ let termCounter = 0;
                 <div class="term-result-badge">GPA: 0.00</div>
                 <button class="btn-delete-term" onclick="event.stopPropagation(); confirmDeleteTerm('${termId}')">✕</button>
             </div>
-
+            
             <div class="term-body">
                 <div class="radio-group">
                     <div class="radio-title">طريقة حساب الترم:</div>
@@ -370,14 +370,14 @@ let termCounter = 0;
             </div>
         `;
         container.appendChild(termDiv);
-
+        
         if (shouldSave) {
             addSubject(termId);
             updateRepeatedSubjectsFields();
             saveData();
         }
     }
-
+    
     // --- متغيرات ونظام السحب والإفلات الموحد ---
     let pointerGhost = null;
     let dragTarget = null;
@@ -417,15 +417,15 @@ function toggleReorderMode() {
                 delete term.dataset.wasExpanded;
             }
         });
-
+        
         if (reorderModeEnabled) {
             if (navigator.vibrate) navigator.vibrate(50);
         }
-
+        
         // حفظ البيانات في الحالتين (لضمان حفظ حالة الفتح والإغلاق الجديدة في التخزين المحلي)
         saveData();
     }
-
+    
     document.getElementById('terms-container').addEventListener('pointerdown', startDrag);
     document.addEventListener('pointermove', moveDrag, { passive: false });
     document.addEventListener('pointerup', endDrag);
@@ -433,7 +433,7 @@ function toggleReorderMode() {
 
     function startDrag(e) {
         if (!reorderModeEnabled || dragTarget) return; // يمنع السحب بأكثر من إصبع في نفس الوقت
-
+        
         const term = e.target.closest('.term-card');
         if (!term || e.target.closest('.btn-delete-term')) return;
 
@@ -442,15 +442,15 @@ function toggleReorderMode() {
 
         dragTarget = term;
         const rect = term.getBoundingClientRect();
-
+        
         pointerOffset.x = e.clientX - rect.left;
         pointerOffset.y = e.clientY - rect.top;
         currentPointerY = e.clientY;
 
         pointerGhost = term.cloneNode(true);
-        pointerGhost.className = 'term-ghost';
+        pointerGhost.className = 'term-ghost'; 
         pointerGhost.removeAttribute('id'); // يمنع اختلاط الـ IDs بالمتصفح
-
+        
         // يعزل أزرار الراديو في الكرت الوهمي حتى لا تلغي تحديد الكرت الأصلي
         pointerGhost.querySelectorAll('input[type="radio"]').forEach(r => {
             r.name += '-ghost';
@@ -473,8 +473,8 @@ function toggleReorderMode() {
 
     function moveDrag(e) {
         if (!reorderModeEnabled || !pointerGhost || !dragTarget) return;
-        e.preventDefault();
-
+        e.preventDefault(); 
+        
         currentPointerY = e.clientY;
 
         pointerGhost.style.top = (e.clientY - pointerOffset.y) + 'px';
@@ -487,12 +487,12 @@ function toggleReorderMode() {
         if (!elementBelow) return;
 
         const overTerm = elementBelow.closest('.term-card:not([style*="display: none"])');
-
+        
         if (overTerm && overTerm !== dragTarget) {
             const overRect = overTerm.getBoundingClientRect();
             const isAfter = e.clientY > overRect.top + (overRect.height / 2);
             overTerm.parentElement.insertBefore(
-                placeholder,
+                placeholder, 
                 isAfter ? overTerm.nextSibling : overTerm
             );
         }
@@ -500,22 +500,22 @@ function toggleReorderMode() {
 
     function endDrag(e) {
         if (!reorderModeEnabled || !pointerGhost || !dragTarget) return;
-
+        
         stopAutoScroll();
-
+        
         const placeholderRect = placeholder.getBoundingClientRect();
-
+        
         pointerGhost.classList.add('dropping');
         pointerGhost.style.top = placeholderRect.top + 'px';
         pointerGhost.style.left = placeholderRect.left + 'px';
-
+        
         if (navigator.vibrate) navigator.vibrate(30);
 
         // عزل المراجع لتفادي أي مشكلة وميض مزدوج أو تداخل
         const localGhost = pointerGhost;
         const localTarget = dragTarget;
         const localPlaceholder = placeholder;
-
+        
         pointerGhost = null;
         dragTarget = null;
         placeholder = null;
@@ -526,21 +526,21 @@ function toggleReorderMode() {
                 localTarget.style.display = '';
             }
             if (localGhost) localGhost.remove();
-
+            
             renumberDefaultTermNames();
             updateRepeatedSubjectsFields();
             saveData();
-        }, 250);
+        }, 250); 
     }
 
     function startAutoScroll() {
         if (autoScrollInterval) return;
-        const scrollZone = 80;
+        const scrollZone = 80; 
         const scrollSpeed = 12;
 
         autoScrollInterval = setInterval(() => {
             if (!pointerGhost) return stopAutoScroll();
-
+            
             let scrolled = false;
             if (currentPointerY < scrollZone) {
                 window.scrollBy(0, -scrollSpeed);
@@ -567,11 +567,11 @@ function toggleReorderMode() {
         const term = document.getElementById(termId);
         const checkedRadio = term.querySelector(`input[name="mode-${termId}"]:checked`);
         const mode = checkedRadio ? checkedRadio.value : term.dataset.currentMode;
-
+        
         const previousMode = term.dataset.currentMode || 'term-gpa';
         const directDiv = document.getElementById(`${termId}-direct`);
         const subjectsDiv = document.getElementById(`${termId}-subjects`);
-
+        
         term.querySelector('.term-result-badge').classList.remove('visible');
 
         const allInputs = term.querySelectorAll('input, select');
@@ -598,7 +598,7 @@ function toggleReorderMode() {
         let previousTermsComplete = true;
 
         document.querySelectorAll('.term-card').forEach(term => {
-            const badge = term.querySelector('.term-result-badge');
+            const badge = term.querySelector('.term-result-badge'); 
             const termData = getTermPreviewData(term);
 
             if (!termData || !previousTermsComplete) {
@@ -627,7 +627,7 @@ function toggleReorderMode() {
 
         const repeatedInput = term.querySelector('.repeated-subjects-input');
         if (!repeatedInput) return null;
-
+        
         const repeatedRaw = Number(repeatedInput.value);
         const availableRepeats = Number(repeatedInput.dataset.available || 0);
 
@@ -638,7 +638,7 @@ function toggleReorderMode() {
             const gpaInput = term.querySelector('.term-gpa-input');
             const registeredInput = term.querySelector('.registered-subjects-input');
             const failedInput = term.querySelector('.failed-subjects-input');
-
+            
             if (!gpaInput || !registeredInput || !failedInput) return null;
 
             const gpaValue = gpaInput.value.trim();
@@ -717,7 +717,7 @@ function toggleReorderMode() {
     function getTermRegisteredSubjects(term) {
         const checkedRadio = term.querySelector(`input[name="mode-${term.id}"]:checked`);
         const mode = checkedRadio ? checkedRadio.value : term.dataset.currentMode;
-
+        
         if (mode === 'term-gpa') {
             const value = Number(term.querySelector('.registered-subjects-input').value);
             return Number.isInteger(value) && value > 0 ? value : 0;
@@ -926,12 +926,12 @@ function toggleReorderMode() {
             if (shouldSave) showAlert("تنبيه", `الحد الأقصى لعدد المواد هو ${MAX_SUBJECTS_PER_TERM}.`, "⚠️");
             return;
         }
-
+        
         const term = document.getElementById(termId);
         const checkedRadio = term.querySelector(`input[name="mode-${termId}"]:checked`);
         let mode = checkedRadio ? checkedRadio.value : term.dataset.currentMode;
         if (mode === 'term-gpa') mode = 'subjects-letter';
-
+        
         const currentCount = listContainer.querySelectorAll('.subject-row').length + 1;
         const row = document.createElement('div');
         row.className = 'subject-row';
@@ -940,13 +940,13 @@ function toggleReorderMode() {
             <div class="subject-input-group">${getSubjectInputHTML(mode)}</div>
             <button class="btn-delete" onclick="removeSubject(this)"></button>`;
         listContainer.appendChild(row);
-
+        
         if (shouldSave) {
             updateTermBadgePreview(document.getElementById(termId));
             saveData();
         }
     }
-
+    
     function removeSubject(btn) {
         const term = btn.closest('.term-card');
         const listContainer = btn.closest('.subjects-list');
@@ -1006,7 +1006,7 @@ function toggleReorderMode() {
     function getTermCalculationData(term) {
         const checkedRadio = term.querySelector(`input[name="mode-${term.id}"]:checked`);
         const mode = checkedRadio ? checkedRadio.value : term.dataset.currentMode;
-
+        
         const repeatedInput = term.querySelector('.repeated-subjects-input');
         const maxRepeatedSubjects = Number(repeatedInput.dataset.available || 0);
         const repeatedIsValid = validateWholeNumber(repeatedInput, 0, maxRepeatedSubjects);
@@ -1019,7 +1019,7 @@ function toggleReorderMode() {
             const gpaInput = term.querySelector('.term-gpa-input');
             const registeredInput = term.querySelector('.registered-subjects-input');
             const failedInput = term.querySelector('.failed-subjects-input');
-
+            
             if (!validateInput(gpaInput, 0, 4) || !validateWholeNumber(registeredInput, 1, getRegMax()) || !validateWholeNumber(failedInput, 0, getRegMax())) return null;
 
             const gpa = Number(gpaInput.value);
@@ -1027,7 +1027,7 @@ function toggleReorderMode() {
 
             const registeredRaw = Number(registeredInput.value);
             const failedRaw = Number(failedInput.value);
-
+            
             if (failedRaw > registeredRaw) {
                 showInputError(failedInput, getFailedErrorMessage());
                 return null;
@@ -1087,7 +1087,7 @@ function toggleReorderMode() {
             const failedSubjects = getTermFailedSubjects(term);
             const failedHours = getTermFailedHours(term);
             const repeatedHours = (Number(term.querySelector('.repeated-subjects-input').value) || 0) * getRegUnit();
-
+            
             if (failedSubjects > 0) hasAnyFailedSubject = true;
             pendingFailedHours = Math.max(0, pendingFailedHours - repeatedHours) + failedHours;
 
@@ -1098,7 +1098,7 @@ function toggleReorderMode() {
                 chartLabels.push(term.querySelector('.term-header input[type="text"]').value);
                 semesterGpas.push(Number(termData.gpa.toFixed(2)));
                 cumulativeGpas.push(totalRegisteredHours > 0 ? Number((totalCoursePoints / totalRegisteredHours).toFixed(2)) : null);
-
+                
                 badge.innerText = `فصلي: ${termData.gpa.toFixed(2)} | تراكمي: ${(totalCoursePoints / totalRegisteredHours).toFixed(2)}`;
                 badge.classList.add('visible');
             } else {
@@ -1114,14 +1114,14 @@ function toggleReorderMode() {
             document.getElementById('final-gpa').innerText = finalGPA.toFixed(2);
             const finalGrade = getGradeText(finalGPA);
             document.getElementById('final-grade').innerText = hasAnyFailedSubject ? finalGrade : `${finalGrade} مع مرتبة الشرف`;
-
+            
             const passedHours = Math.max(0, totalRegisteredHours - pendingFailedHours);
             renderAcademicStatus(finalGPA, passedHours);
-
+            
             let dynamicColor = getComputedStyle(document.documentElement).getPropertyValue('--danger-color').trim();
             if (finalGPA >= 3.0) dynamicColor = getComputedStyle(document.documentElement).getPropertyValue('--success-color').trim();
             else if (finalGPA >= 2.0) dynamicColor = getComputedStyle(document.documentElement).getPropertyValue('--warning-color').trim();
-
+            
             document.documentElement.style.setProperty('--dynamic-color', dynamicColor);
 
             const circle = document.getElementById('progress-circle');
@@ -1201,9 +1201,9 @@ function toggleReorderMode() {
     section.classList.add('visible');
 
     // ألوان عالية التباين تضمن الوضوح العالي للمحاور والنصوص على خلفية الموقع الداكنة
-    const textColor = '#ece8f8'; // لون نصوص التسميات (X و Y) - فاتح وواضح
-    const gridColor = 'rgba(180, 169, 222, 0.15)'; // لون خطوط الشبكة الهادئ
-    const tooltipBg = 'rgba(22, 21, 42, 0.96)'; // خلفية التولتيب المعتمة
+    const textColor = '#e2e8f0'; // لون نصوص التسميات (X و Y) - فاتح وواضح
+    const gridColor = 'rgba(148, 163, 184, 0.15)'; // لون خطوط الشبكة الهادئ
+    const tooltipBg = 'rgba(15, 23, 42, 0.96)'; // خلفية التولتيب المعتمة
 
     const validValues = [...semesterValues, ...cumulativeValues.filter(v => v !== null)];
     const maxValue = validValues.length > 0 ? Math.max(...validValues) : 4;
@@ -1221,9 +1221,9 @@ function toggleReorderMode() {
                 enabled: true,
                 displayColors: false,
                 backgroundColor: tooltipBg,
-                titleColor: '#f7f4ff',
-                bodyColor: '#a99aff',
-                borderColor: 'rgba(169, 154, 255, 0.35)',
+                titleColor: '#f8fafc',
+                bodyColor: '#60a5fa',
+                borderColor: 'rgba(96, 165, 250, 0.35)',
                 borderWidth: 1,
                 padding: { top: 8, bottom: 8, left: 12, right: 12 },
                 cornerRadius: 10,
@@ -1276,14 +1276,14 @@ function toggleReorderMode() {
             labels,
             datasets: [{
                 data: semesterValues,
-                borderColor: '#7c5cff',
-                backgroundColor: 'rgba(124, 92, 255, 0.15)',
-                pointBackgroundColor: '#7c5cff',
-                pointBorderColor: '#16152a',
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                pointBackgroundColor: '#3b82f6',
+                pointBorderColor: '#0f172a',
                 pointBorderWidth: 2,
                 pointRadius: 5,
                 pointHoverRadius: 8,
-                pointHoverBackgroundColor: '#a99aff',
+                pointHoverBackgroundColor: '#60a5fa',
                 pointHoverBorderColor: '#ffffff',
                 pointHoverBorderWidth: 2,
                 borderWidth: 3,
@@ -1300,14 +1300,14 @@ function toggleReorderMode() {
             labels,
             datasets: [{
                 data: cumulativeValues,
-                borderColor: '#d99f35',
-                backgroundColor: 'rgba(217, 159, 53, 0.15)',
-                pointBackgroundColor: '#d99f35',
-                pointBorderColor: '#16152a',
+                borderColor: '#f59e0b',
+                backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                pointBackgroundColor: '#f59e0b',
+                pointBorderColor: '#0f172a',
                 pointBorderWidth: 2,
                 pointRadius: 5,
                 pointHoverRadius: 8,
-                pointHoverBackgroundColor: '#e9b949',
+                pointHoverBackgroundColor: '#fbbf24',
                 pointHoverBorderColor: '#ffffff',
                 pointHoverBorderWidth: 2,
                 borderWidth: 3,
@@ -1338,7 +1338,7 @@ function toggleReorderMode() {
                     const gpaNum = doc.querySelector('.gpa-number');
                     if (gpaNum) gpaNum.style.color = currentColor;
                     const svgBg = doc.querySelector('.progress-ring__circle-bg');
-                    if(svgBg) svgBg.style.stroke = '#333333';
+                    if(svgBg) svgBg.style.stroke = '#333333'; 
                     const gpaLbl = doc.querySelector('.gpa-label');
                     if(gpaLbl) gpaLbl.style.color = '#e0e0e0';
                 }
@@ -1397,7 +1397,7 @@ function toggleReorderMode() {
     function executeReset() {
         const container = document.getElementById('terms-container');
         container.innerHTML = ''; termCounter = 0; addTerm();
-        localStorage.removeItem('gpaData');
+        localStorage.removeItem('gpaData'); 
         window.scrollTo({ top: 0, behavior: 'smooth' });
         closeModal('general-modal');
     }
