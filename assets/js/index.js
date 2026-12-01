@@ -585,13 +585,17 @@
         }
 
         const periodLower = (periodStr || "").toLowerCase();
-        const isAM = /صباح|ص|am|الأولى/i.test(periodLower);
-        const isPM = /مساء|م|pm|الثانية/i.test(periodLower);
+        const hasExplicitAM = /صباح|\bam\b/i.test(periodLower);
+        const hasExplicitPM = /مساء|\bpm\b/i.test(periodLower);
+        const isThirdOrFourthPeriod = /الفترة\s+(الثالثة|الرابعة)/i.test(periodLower);
+        // في بعض الجداول القديمة تبدأ الفترة الثانية عند 12:00، بينما تبدأ
+        // في الجداول الحالية عند 10:50؛ لذلك لا نعتمد على اسم الفترة وحده.
+        const isSecondPeriodAtNoon = /الفترة\s+الثانية/i.test(periodLower) && startH >= 12;
 
-        if (isAM) {
+        if (hasExplicitAM) {
           if (startH === 12) startH = 0;
           if (endH === 12) endH = 0;
-        } else if (isPM) {
+        } else if (hasExplicitPM || isThirdOrFourthPeriod || isSecondPeriodAtNoon) {
           if (startH !== 12) startH += 12;
           if (endH !== 12) endH += 12;
         } else {
