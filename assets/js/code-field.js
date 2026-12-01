@@ -22,26 +22,18 @@
   scene.add(field);
 
   const snippets = [
-    ["const course = await search()", 0x60a5fa],
-    ["if (gpa >= 2.0)", 0x34d399],
-    ["exam.room = 'B-204'", 0xf59e0b],
-    ["SELECT * FROM courses", 0xa78bfa],
-    ["<StudentPortal />", 0x38bdf8],
-    ["term: '2026/2027'", 0x60a5fa],
-    ["function calculateGPA()", 0x34d399],
-    ["return committee.schedule", 0xf59e0b],
-    ["git commit -m 'study'", 0xa78bfa],
-    ["{ department: 'CS' }", 0x38bdf8],
-    ["Array.from(subjects)", 0x60a5fa],
-    ["// keep learning", 0xf59e0b],
+    ["GPA", 0x60a5fa],
+    ["SQL", 0xa78bfa],
+    ["exam", 0xf59e0b],
+    ["CS", 0x34d399],
   ];
 
   function makeCodeTexture(text, color) {
     const codeCanvas = document.createElement("canvas");
-    codeCanvas.width = 560;
+    codeCanvas.width = 280;
     codeCanvas.height = 72;
     const context = codeCanvas.getContext("2d");
-    context.font = "600 24px monospace";
+    context.font = "700 25px monospace";
     context.fillStyle = "#0f172a";
     context.fillRect(0, 0, codeCanvas.width, codeCanvas.height);
     context.strokeStyle = "rgba(148, 163, 184, 0.24)";
@@ -60,14 +52,14 @@
       depthWrite: false,
     });
     const sprite = new THREE.Sprite(material);
-    const angle = (index / snippets.length) * Math.PI * 2;
-    const radius = 2.2 + (index % 3) * 0.75;
+    const angle = (index / snippets.length) * Math.PI * 2 + Math.PI / 4;
+    const radius = 2.55;
     sprite.position.set(
       Math.cos(angle) * radius * 1.35,
       Math.sin(angle) * radius * 0.72,
-      (index % 5) - 2
+      index % 2 === 0 ? -0.35 : 0.35
     );
-    sprite.scale.set(2.35, 0.3, 1);
+    sprite.scale.set(1.15, 0.3, 1);
     field.add(sprite);
     anchors.push(sprite.position.clone());
   });
@@ -79,13 +71,6 @@
       anchors[index].x, anchors[index].y, anchors[index].z,
       next.x, next.y, next.z
     );
-    if (index % 3 === 0) {
-      const linked = anchors[(index + 4) % anchors.length];
-      linePositions.push(
-        anchors[index].x, anchors[index].y, anchors[index].z,
-        linked.x, linked.y, linked.z
-      );
-    }
   }
 
   field.add(new THREE.LineSegments(
@@ -98,6 +83,53 @@
       transparent: true,
       opacity: 0.16,
     })
+  ));
+
+  function makeGlyphTexture(text) {
+    const glyphCanvas = document.createElement("canvas");
+    glyphCanvas.width = 360;
+    glyphCanvas.height = 180;
+    const context = glyphCanvas.getContext("2d");
+    context.font = "700 132px monospace";
+    context.fillStyle = "#60a5fa";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(text, 180, 90);
+    return new THREE.CanvasTexture(glyphCanvas);
+  }
+
+  const glyph = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeGlyphTexture(">_"),
+    transparent: true,
+    opacity: 0.8,
+    depthWrite: false,
+  }));
+  glyph.scale.set(1.65, 0.82, 1);
+  glyph.position.z = 0.45;
+  field.add(glyph);
+
+  const bracketMaterial = new THREE.LineBasicMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.3,
+  });
+  const bracketPoints = [
+    new THREE.Vector3(-1.0, 0.9, 0),
+    new THREE.Vector3(-1.25, 0.9, 0),
+    new THREE.Vector3(-1.45, 0.55, 0),
+    new THREE.Vector3(-1.45, -0.55, 0),
+    new THREE.Vector3(-1.25, -0.9, 0),
+    new THREE.Vector3(-1.0, -0.9, 0),
+    new THREE.Vector3(1.0, 0.9, 0),
+    new THREE.Vector3(1.25, 0.9, 0),
+    new THREE.Vector3(1.45, 0.55, 0),
+    new THREE.Vector3(1.45, -0.55, 0),
+    new THREE.Vector3(1.25, -0.9, 0),
+    new THREE.Vector3(1.0, -0.9, 0),
+  ];
+  field.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(bracketPoints),
+    bracketMaterial
   ));
 
   const pointer = { x: 0, y: 0 };
@@ -116,9 +148,12 @@
   }
 
   function render() {
-    field.rotation.y += (pointer.x * 0.12 - field.rotation.y) * 0.025;
-    field.rotation.x += (-pointer.y * 0.08 - field.rotation.x) * 0.025;
-    if (!reducedMotion) field.rotation.z += 0.00035;
+    field.rotation.y += (pointer.x * 0.1 - field.rotation.y) * 0.025;
+    field.rotation.x += (-pointer.y * 0.06 - field.rotation.x) * 0.025;
+    if (!reducedMotion) {
+      field.rotation.z += 0.00018;
+      glyph.material.opacity = 0.66 + Math.sin(Date.now() * 0.003) * 0.14;
+    }
     renderer.render(scene, camera);
     if (!reducedMotion) requestAnimationFrame(render);
   }
