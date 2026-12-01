@@ -94,9 +94,13 @@ header("Expires: 0");
     <link rel="stylesheet" href="/assets/css/index.css?v=24">
     <link rel="stylesheet" href="/assets/css/components.css?v=1">
     <link rel="stylesheet" href="/assets/css/nav.css?v=22">
+    <link rel="stylesheet" href="/assets/css/code-field.css?v=1">
   </head>
 
-  <body>
+  <body class="index-page">
+    <div class="code-field" aria-hidden="true">
+      <canvas id="code-field-canvas"></canvas>
+    </div>
     <nav class="top-nav" aria-label="التنقل الرئيسي">
       <button class="nav-menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="primaryNavLinks">
         <span></span><span></span><span></span>
@@ -165,6 +169,8 @@ header("Expires: 0");
     </footer>
 
     <script src="/assets/js/nav.js?v=12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="/assets/js/code-field.js?v=1"></script>
     <script src="/assets/js/index.js?v=22"></script>
     <script src="tour-guide.js?v=1"></script>
   </body>
