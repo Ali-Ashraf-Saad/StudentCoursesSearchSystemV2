@@ -4,9 +4,9 @@
   const canvas = document.getElementById("code-field-canvas");
   if (!canvas || !window.THREE) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.z = 8;
 
   const renderer = new THREE.WebGLRenderer({
@@ -18,121 +18,51 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);
 
-  const field = new THREE.Group();
-  scene.add(field);
+  const amount = 150;
+  const positions = new Float32Array(amount * 3);
+  const origins = [];
+  const sizes = new Float32Array(amount);
+  const colors = new Float32Array(amount * 3);
+  const blue = new THREE.Color(0x60a5fa);
+  const cyan = new THREE.Color(0x38bdf8);
+  const violet = new THREE.Color(0xa78bfa);
 
-  const snippets = [
-    ["GPA", 0x60a5fa],
-    ["SQL", 0xa78bfa],
-    ["exam", 0xf59e0b],
-    ["CS", 0x34d399],
-  ];
+  for (let index = 0; index < amount; index += 1) {
+    const x = (Math.random() - 0.5) * 13;
+    const y = (Math.random() - 0.5) * 7;
+    const z = (Math.random() - 0.5) * 4;
+    origins.push({ x, y, z });
+    positions[index * 3] = x;
+    positions[index * 3 + 1] = y;
+    positions[index * 3 + 2] = z;
+    sizes[index] = index % 17 === 0 ? 0.11 : 0.045 + Math.random() * 0.035;
 
-  function makeCodeTexture(text, color) {
-    const codeCanvas = document.createElement("canvas");
-    codeCanvas.width = 280;
-    codeCanvas.height = 72;
-    const context = codeCanvas.getContext("2d");
-    context.font = "700 25px monospace";
-    context.fillStyle = "#0f172a";
-    context.fillRect(0, 0, codeCanvas.width, codeCanvas.height);
-    context.strokeStyle = "rgba(148, 163, 184, 0.24)";
-    context.strokeRect(0.5, 0.5, codeCanvas.width - 1, codeCanvas.height - 1);
-    context.fillStyle = "#" + color.toString(16).padStart(6, "0");
-    context.fillText(text, 24, 45);
-    return new THREE.CanvasTexture(codeCanvas);
+    const color = index % 17 === 0
+      ? violet
+      : index % 5 === 0
+        ? cyan
+        : blue;
+    colors[index * 3] = color.r;
+    colors[index * 3 + 1] = color.g;
+    colors[index * 3 + 2] = color.b;
   }
 
-  const anchors = [];
-  snippets.forEach(([text, color], index) => {
-    const material = new THREE.SpriteMaterial({
-      map: makeCodeTexture(text, color),
-      transparent: true,
-      opacity: index % 4 === 0 ? 0.68 : 0.34,
-      depthWrite: false,
-    });
-    const sprite = new THREE.Sprite(material);
-    const angle = (index / snippets.length) * Math.PI * 2 + Math.PI / 4;
-    const radius = 2.55;
-    sprite.position.set(
-      Math.cos(angle) * radius * 1.35,
-      Math.sin(angle) * radius * 0.72,
-      index % 2 === 0 ? -0.35 : 0.35
-    );
-    sprite.scale.set(1.15, 0.3, 1);
-    field.add(sprite);
-    anchors.push(sprite.position.clone());
-  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-  const linePositions = [];
-  for (let index = 0; index < anchors.length; index += 1) {
-    const next = anchors[(index + 1) % anchors.length];
-    linePositions.push(
-      anchors[index].x, anchors[index].y, anchors[index].z,
-      next.x, next.y, next.z
-    );
-  }
-
-  field.add(new THREE.LineSegments(
-    new THREE.BufferGeometry().setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(linePositions, 3)
-    ),
-    new THREE.LineBasicMaterial({
-      color: 0x3b82f6,
-      transparent: true,
-      opacity: 0.16,
-    })
-  ));
-
-  function makeGlyphTexture(text) {
-    const glyphCanvas = document.createElement("canvas");
-    glyphCanvas.width = 360;
-    glyphCanvas.height = 180;
-    const context = glyphCanvas.getContext("2d");
-    context.font = "700 132px monospace";
-    context.fillStyle = "#60a5fa";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText(text, 180, 90);
-    return new THREE.CanvasTexture(glyphCanvas);
-  }
-
-  const glyph = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: makeGlyphTexture(">_"),
+  const material = new THREE.PointsMaterial({
+    size: 0.07,
+    sizeAttenuation: true,
+    vertexColors: true,
     transparent: true,
-    opacity: 0.8,
+    opacity: 0.72,
     depthWrite: false,
-  }));
-  glyph.scale.set(1.65, 0.82, 1);
-  glyph.position.z = 0.45;
-  field.add(glyph);
-
-  const bracketMaterial = new THREE.LineBasicMaterial({
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.3,
   });
-  const bracketPoints = [
-    new THREE.Vector3(-1.0, 0.9, 0),
-    new THREE.Vector3(-1.25, 0.9, 0),
-    new THREE.Vector3(-1.45, 0.55, 0),
-    new THREE.Vector3(-1.45, -0.55, 0),
-    new THREE.Vector3(-1.25, -0.9, 0),
-    new THREE.Vector3(-1.0, -0.9, 0),
-    new THREE.Vector3(1.0, 0.9, 0),
-    new THREE.Vector3(1.25, 0.9, 0),
-    new THREE.Vector3(1.45, 0.55, 0),
-    new THREE.Vector3(1.45, -0.55, 0),
-    new THREE.Vector3(1.25, -0.9, 0),
-    new THREE.Vector3(1.0, -0.9, 0),
-  ];
-  field.add(new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints(bracketPoints),
-    bracketMaterial
-  ));
+  scene.add(new THREE.Points(geometry, material));
 
   const pointer = { x: 0, y: 0 };
+  const target = { x: 0, y: 0 };
 
   function resize() {
     const width = canvas.clientWidth || 1;
@@ -143,23 +73,38 @@
   }
 
   function move(event) {
-    pointer.x = (event.clientX / window.innerWidth - 0.5) * 2;
-    pointer.y = (event.clientY / window.innerHeight - 0.5) * 2;
+    target.x = (event.clientX / window.innerWidth - 0.5) * 2;
+    target.y = (event.clientY / window.innerHeight - 0.5) * 2;
   }
 
-  function render() {
-    field.rotation.y += (pointer.x * 0.1 - field.rotation.y) * 0.025;
-    field.rotation.x += (-pointer.y * 0.06 - field.rotation.x) * 0.025;
-    if (!reducedMotion) {
-      field.rotation.z += 0.00018;
-      glyph.material.opacity = 0.66 + Math.sin(Date.now() * 0.003) * 0.14;
+  function render(time) {
+    const elapsed = time * 0.00035;
+    pointer.x += (target.x - pointer.x) * 0.04;
+    pointer.y += (target.y - pointer.y) * 0.04;
+
+    for (let index = 0; index < amount; index += 1) {
+      const origin = origins[index];
+      const dx = origin.x / 6 - pointer.x;
+      const dy = origin.y / 4 - pointer.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const influence = Math.max(0, 1 - distance / 0.85);
+      const push = reduceMotion ? 0 : influence * influence * 0.22;
+      const wave = reduceMotion ? 0 : Math.sin(elapsed + index * 0.47) * 0.018;
+
+      positions[index * 3] = origin.x + dx * push;
+      positions[index * 3 + 1] = origin.y + dy * push + wave;
+      positions[index * 3 + 2] = origin.z + influence * 0.25;
     }
+
+    geometry.attributes.position.needsUpdate = true;
+    scene.rotation.y += (pointer.x * 0.035 - scene.rotation.y) * 0.02;
+    scene.rotation.x += (-pointer.y * 0.025 - scene.rotation.x) * 0.02;
     renderer.render(scene, camera);
-    if (!reducedMotion) requestAnimationFrame(render);
+    requestAnimationFrame(render);
   }
 
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("pointermove", move, { passive: true });
   resize();
-  render();
+  requestAnimationFrame(render);
 })();

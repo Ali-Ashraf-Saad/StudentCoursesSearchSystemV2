@@ -14,16 +14,7 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.72;
-}
-
-.index-page .code-field::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--bg-end) 0%, transparent 34%, transparent 72%, var(--bg-end) 100%),
-    linear-gradient(0deg, var(--bg-end) 0%, transparent 28%, rgba(2, 6, 23, 0.35) 100%);
+  opacity: 0.62;
 }
 
 #code-field-canvas {
@@ -45,12 +36,12 @@
 
 @media (max-width: 700px) {
   .index-page .code-field {
-    opacity: 0.34;
+    opacity: 0.28;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .index-page .code-field {
-    opacity: 0.24;
+    opacity: 0.2;
   }
 }
