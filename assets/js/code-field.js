@@ -18,11 +18,12 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);
 
-  const amount = 150;
+  const amount = window.innerWidth < 700 ? 180 : 280;
   const positions = new Float32Array(amount * 3);
   const origins = [];
   const sizes = new Float32Array(amount);
   const colors = new Float32Array(amount * 3);
+  const baseColors = [];
   const blue = new THREE.Color(0x60a5fa);
   const cyan = new THREE.Color(0x38bdf8);
   const violet = new THREE.Color(0xa78bfa);
@@ -42,6 +43,7 @@
       : index % 5 === 0
         ? cyan
         : blue;
+    baseColors.push(color.clone());
     colors[index * 3] = color.r;
     colors[index * 3 + 1] = color.g;
     colors[index * 3 + 2] = color.b;
@@ -56,7 +58,7 @@
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.8,
     depthWrite: false,
   });
   scene.add(new THREE.Points(geometry, material));
@@ -87,18 +89,28 @@
       const dx = origin.x / 6 - pointer.x;
       const dy = origin.y / 4 - pointer.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      const influence = Math.max(0, 1 - distance / 0.85);
-      const push = reduceMotion ? 0 : influence * influence * 0.22;
+      const influence = Math.max(0, 1 - distance / 1.3);
+      const push = reduceMotion ? 0 : influence * influence * 0.42;
+      const ripple = reduceMotion
+        ? 0
+        : Math.sin(distance * 16 - elapsed * 8) * influence * 0.045;
       const wave = reduceMotion ? 0 : Math.sin(elapsed + index * 0.47) * 0.018;
 
       positions[index * 3] = origin.x + dx * push;
-      positions[index * 3 + 1] = origin.y + dy * push + wave;
-      positions[index * 3 + 2] = origin.z + influence * 0.25;
+      positions[index * 3 + 1] = origin.y + dy * push + wave + ripple;
+      positions[index * 3 + 2] = origin.z + influence * 0.55;
+
+      const color = baseColors[index];
+      const colorBoost = influence * 0.55;
+      colors[index * 3] = Math.min(1, color.r + colorBoost);
+      colors[index * 3 + 1] = Math.min(1, color.g + colorBoost);
+      colors[index * 3 + 2] = Math.min(1, color.b + colorBoost);
     }
 
     geometry.attributes.position.needsUpdate = true;
-    scene.rotation.y += (pointer.x * 0.035 - scene.rotation.y) * 0.02;
-    scene.rotation.x += (-pointer.y * 0.025 - scene.rotation.x) * 0.02;
+    geometry.attributes.color.needsUpdate = true;
+    scene.rotation.y += (pointer.x * 0.05 - scene.rotation.y) * 0.02;
+    scene.rotation.x += (-pointer.y * 0.035 - scene.rotation.x) * 0.02;
     renderer.render(scene, camera);
     requestAnimationFrame(render);
   }
