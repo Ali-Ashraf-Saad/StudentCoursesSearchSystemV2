@@ -25,15 +25,15 @@ body {
   width: 76px;
   height: auto;
   border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(96, 165, 250, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(169, 154, 255, 0.2);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  background: #1e293b;
+  background: #27243f;
   padding: 4px;
 }
 
 .logo-img:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.25), 0 0 0 1.5px rgba(96, 165, 250, 0.4);
+  box-shadow: 0 12px 28px rgba(124, 92, 255, 0.25), 0 0 0 1.5px rgba(169, 154, 255, 0.4);
 }
 
 h1 {
@@ -41,7 +41,7 @@ h1 {
   margin: 0 0 12px;
   font-size: clamp(1.55rem, 3.8vw, 2rem);
   line-height: 1.35;
-  color: var(--text-main, #f8fafc);
+  color: var(--text-main, #f7f4ff);
   font-weight: 650;
   letter-spacing: -0.01em;
 }
@@ -49,15 +49,15 @@ h1 {
 .counter {
   text-align: center;
   margin: 0 auto 24px;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, #b4aec9);
   font-size: 13px;
   font-weight: 500;
-  background: rgba(30, 41, 59, 0.45);
+  background: rgba(39, 36, 63, 0.45);
   padding: 5px 16px;
   border-radius: 999px;
   width: fit-content;
   display: block;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.14));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.14));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -70,9 +70,9 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 12px 8px 14px;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.16));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.16));
   border-radius: 12px;
-  background: rgba(30, 41, 59, 0.42);
+  background: rgba(39, 36, 63, 0.42);
   box-sizing: border-box;
 }
 /* ==========================================
@@ -84,7 +84,7 @@ h1 {
   margin: -6px auto 10px;
   padding: 0 12px;
   box-sizing: border-box;
-  color: #fbbf24;
+  color: #e9b949;
   font-size: 10px;
   line-height: 1.5;
   font-weight: 500;
@@ -96,7 +96,7 @@ h1 {
 }
 
 .year-picker label {
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary, #b4aec9);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -105,10 +105,10 @@ h1 {
 .year-picker select {
   min-width: 116px;
   padding: 7px 10px;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(169, 154, 255, 0.28);
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.8);
-  color: var(--text-main, #f8fafc);
+  background: rgba(22, 21, 42, 0.8);
+  color: var(--text-main, #f7f4ff);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -116,8 +116,8 @@ h1 {
 }
 
 .year-picker select:focus {
-  border-color: rgba(96, 165, 250, 0.65);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  border-color: rgba(169, 154, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.12);
 }
 
 /* ==========================================
@@ -133,25 +133,25 @@ h1 {
   min-height: 52px;
   padding: 14px 20px 14px 46px;
   border-radius: 16px;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.18));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.18));
   outline: none;
   font-size: 15px;
   font-family: inherit;
-  background: rgba(15, 23, 42, 0.75);
-  color: var(--text-main, #f8fafc);
+  background: rgba(22, 21, 42, 0.75);
+  color: var(--text-main, #f7f4ff);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
   box-sizing: border-box;
 }
 
 .search-box input::placeholder {
-  color: #64748b;
+  color: #77718f;
 }
 
 .search-box input:focus {
-  border-color: rgba(96, 165, 250, 0.55);
-  background: rgba(15, 23, 42, 0.92);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  border-color: rgba(169, 154, 255, 0.55);
+  background: rgba(22, 21, 42, 0.92);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.12), inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .search-box .clear-btn {
@@ -161,7 +161,7 @@ h1 {
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #b4aec9;
   cursor: pointer;
   width: 30px;
   height: 30px;
@@ -179,7 +179,7 @@ h1 {
 }
 
 .search-box .clear-btn:hover {
-  color: #f87171;
+  color: #f28b91;
   background: rgba(248, 113, 113, 0.12);
 }
 
@@ -188,18 +188,18 @@ h1 {
    ========================================== */
 .history {
   margin-top: 10px;
-  background: rgba(30, 41, 59, 0.45);
+  background: rgba(39, 36, 63, 0.45);
   border-radius: 14px;
   padding: 12px 14px;
   display: none;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.12));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.12));
   animation: fadeIn 0.25s ease;
 }
 
 .history-label {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #77718f;
   margin-bottom: 8px;
   padding: 0 2px;
 }
@@ -212,8 +212,8 @@ h1 {
 }
 
 .history-item {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(22, 21, 42, 0.8);
+  border: 1px solid rgba(180, 169, 222, 0.12);
   border-radius: 8px;
   padding: 4px 10px;
   display: inline-flex;
@@ -225,11 +225,11 @@ h1 {
 
 .history-item:hover {
   background: rgba(30, 58, 95, 0.6);
-  border-color: rgba(96, 165, 250, 0.3);
+  border-color: rgba(169, 154, 255, 0.3);
 }
 
 .history-text {
-  color: #cbd5e1;
+  color: #d4cfea;
   font-size: 13px;
   white-space: normal;
   word-break: break-word;
@@ -238,7 +238,7 @@ h1 {
 .history-delete {
   background: none;
   border: none;
-  color: #64748b;
+  color: #77718f;
   cursor: pointer;
   padding: 3px;
   border-radius: 50%;
@@ -256,13 +256,13 @@ h1 {
 }
 
 .history-delete:hover {
-  color: #f87171;
+  color: #f28b91;
   background: rgba(248, 113, 113, 0.15);
 }
 
 .history-clear {
   display: inline-block;
-  color: #f59e0b;
+  color: #d99f35;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -272,7 +272,7 @@ h1 {
 }
 
 .history-clear:hover {
-  background: rgba(245, 158, 11, 0.12);
+  background: rgba(217, 159, 53, 0.12);
 }
 
 /* ==========================================
@@ -284,7 +284,7 @@ h1 {
 }
 
 .pinned-course-label {
-  color: #fcd34d;
+  color: #f2cf72;
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -292,11 +292,11 @@ h1 {
 }
 
 .pinned-course-card {
-  background: rgba(30, 41, 59, 0.7);
+  background: rgba(39, 36, 63, 0.7);
   border-radius: 16px;
   padding: 18px;
   border: 1px solid rgba(251, 191, 36, 0.25);
-  border-right: 4px solid #f59e0b;
+  border-right: 4px solid #d99f35;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -305,7 +305,7 @@ h1 {
 
 .pinned-course-card.pinned-upcoming {
   border-color: rgba(251, 191, 36, 0.5);
-  border-right-color: #fbbf24;
+  border-right-color: #e9b949;
   animation: pulse-yellow 3s ease-in-out infinite;
 }
 
@@ -326,12 +326,12 @@ h1 {
 .pinned-title {
   font-size: 16px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f7f4ff;
   overflow-wrap: anywhere;
 }
 
 .pinned-meta {
-  color: #94a3b8;
+  color: #b4aec9;
   font-size: 13px;
   margin-top: 3px;
 }
@@ -347,8 +347,8 @@ h1 {
 
 .export-btn {
   background: rgba(30, 58, 95, 0.5);
-  color: #93c5fd;
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #c2b8ff;
+  border: 1px solid rgba(169, 154, 255, 0.35);
   padding: 10px 24px;
   border-radius: 999px;
   font-size: 14px;
@@ -363,11 +363,11 @@ h1 {
 }
 
 .export-btn:hover {
-  background: rgba(59, 130, 246, 0.25);
-  border-color: rgba(96, 165, 250, 0.6);
+  background: rgba(124, 92, 255, 0.25);
+  border-color: rgba(169, 154, 255, 0.6);
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 6px 16px rgba(124, 92, 255, 0.2);
 }
 
 .export-btn:active {
@@ -382,21 +382,21 @@ h1 {
 }
 
 .card {
-  background: rgba(30, 41, 59, 0.65);
+  background: rgba(39, 36, 63, 0.65);
   padding: 22px;
   border-radius: 18px;
   margin-bottom: 20px;
   animation: fadeIn 0.3s ease;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.14));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.14));
   box-shadow: var(--shadow-card, 0 4px 20px rgba(0, 0, 0, 0.2));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .card:hover {
-  border-color: rgba(96, 165, 250, 0.25);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(96, 165, 250, 0.15);
+  border-color: rgba(169, 154, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(169, 154, 255, 0.15);
 }
 
 /* الهيكل الأعلى لبطاقة الطالب */
@@ -407,7 +407,7 @@ h1 {
   gap: 16px;
   padding-bottom: 14px;
   margin-bottom: 14px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid rgba(180, 169, 222, 0.1);
 }
 
 .student-info {
@@ -418,13 +418,13 @@ h1 {
 .name {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f7f4ff;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .number {
-  color: #94a3b8;
+  color: #b4aec9;
   font-size: 13px;
   margin-top: 4px;
   overflow-wrap: anywhere;
@@ -436,9 +436,9 @@ h1 {
 
 .courses-count {
   display: inline-block;
-  background: rgba(59, 130, 246, 0.12);
-  color: #93c5fd;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(124, 92, 255, 0.12);
+  color: #c2b8ff;
+  border: 1px solid rgba(169, 154, 255, 0.28);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 12px;
@@ -454,16 +454,16 @@ h1 {
 
 /* عنصر المادة المسجلة */
 .course-item {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(22, 21, 42, 0.7);
   border-radius: 14px;
   padding: 16px;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-right: 4px solid #3b82f6;
+  border: 1px solid rgba(180, 169, 222, 0.1);
+  border-right: 4px solid #7c5cff;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .course-item.upcoming {
-  border-right-color: #f87171;
+  border-right-color: #f28b91;
   background: rgba(239, 68, 68, 0.05);
   border-color: rgba(239, 68, 68, 0.22);
   animation: pulse-red 2.5s ease-in-out infinite;
@@ -486,7 +486,7 @@ h1 {
 .course-name {
   font-weight: 700;
   font-size: 15px;
-  color: #f1f5f9;
+  color: #f0ecfa;
   overflow-wrap: anywhere;
   flex: 1;
   min-width: 0;
@@ -504,9 +504,9 @@ h1 {
 }
 
 .course-action-btn {
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.3);
-  color: #93c5fd;
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(169, 154, 255, 0.3);
+  color: #c2b8ff;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -522,9 +522,9 @@ h1 {
 }
 
 .course-action-btn:hover {
-  background: rgba(59, 130, 246, 0.28);
+  background: rgba(124, 92, 255, 0.28);
   color: #ffffff;
-  border-color: rgba(96, 165, 250, 0.55);
+  border-color: rgba(169, 154, 255, 0.55);
   transform: translateY(-1px);
 }
 
@@ -533,34 +533,34 @@ h1 {
 }
 
 .course-action-btn.pin-course-btn {
-  background: rgba(245, 158, 11, 0.12);
+  background: rgba(217, 159, 53, 0.12);
   border-color: rgba(251, 191, 36, 0.35);
-  color: #fcd34d;
+  color: #f2cf72;
 }
 
 .course-action-btn.pin-course-btn:hover {
-  background: rgba(245, 158, 11, 0.24);
+  background: rgba(217, 159, 53, 0.24);
   color: #ffffff;
   border-color: rgba(251, 191, 36, 0.6);
 }
 
 .course-action-btn.pin-course-btn.is-pinned,
 .course-action-btn.pinned-remove-btn {
-  background: rgba(16, 185, 129, 0.14);
+  background: rgba(53, 201, 165, 0.14);
   border-color: rgba(52, 211, 153, 0.4);
-  color: #86efac;
+  color: #8be0b0;
 }
 
 .course-action-btn.pin-course-btn.is-pinned:hover,
 .course-action-btn.pinned-remove-btn:hover {
-  background: rgba(16, 185, 129, 0.25);
+  background: rgba(53, 201, 165, 0.25);
   color: #ffffff;
   border-color: rgba(52, 211, 153, 0.65);
 }
 
 .exam-details {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #d4cfea;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 18px;
@@ -579,10 +579,10 @@ h1 {
   justify-content: center;
   min-height: 24px;
   padding: 2px 10px;
-  border: 1px solid rgba(96, 165, 250, 0.45);
+  border: 1px solid rgba(169, 154, 255, 0.45);
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.14);
-  color: #bfdbfe;
+  background: rgba(124, 92, 255, 0.14);
+  color: #ddd6ff;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
@@ -592,14 +592,14 @@ h1 {
 
 .location-link:hover,
 .location-link:focus-visible {
-  background: rgba(59, 130, 246, 0.28);
+  background: rgba(124, 92, 255, 0.28);
   border-color: rgba(147, 197, 253, 0.75);
   color: #ffffff;
   outline: none;
 }
 
 .no-exam {
-  color: #f59e0b;
+  color: #d99f35;
   font-style: italic;
   font-size: 13px;
   margin-top: 6px;
@@ -607,13 +607,13 @@ h1 {
 
 .no-result {
   text-align: center;
-  color: #94a3b8;
+  color: #b4aec9;
   margin-top: 28px;
   font-size: 15px;
-  background: rgba(30, 41, 59, 0.3);
+  background: rgba(39, 36, 63, 0.3);
   padding: 20px;
   border-radius: 14px;
-  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.1));
+  border: 1px solid var(--border-soft, rgba(180, 169, 222, 0.1));
 }
 
 .remaining-time {
@@ -632,22 +632,22 @@ h1 {
 }
 
 .status.ended {
-  background: rgba(16, 185, 129, 0.12);
-  color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(53, 201, 165, 0.12);
+  color: #79e2c2;
+  border: 1px solid rgba(53, 201, 165, 0.3);
 }
 
 .status.live {
   background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
+  color: #f5aeb4;
   border: 1px solid rgba(239, 68, 68, 0.4);
   animation: pulse-live 2s infinite;
 }
 
 .status.upcoming {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(217, 159, 53, 0.14);
+  color: #f2cf72;
+  border: 1px solid rgba(217, 159, 53, 0.35);
 }
 
 @keyframes pulse-live {
@@ -663,9 +663,9 @@ h1 {
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%) translateY(8px);
-  background: rgba(15, 23, 42, 0.95);
-  color: #f8fafc;
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: rgba(22, 21, 42, 0.95);
+  color: #f7f4ff;
+  border: 1px solid rgba(169, 154, 255, 0.35);
   padding: 10px 20px;
   border-radius: 999px;
   font-size: 13px;
@@ -684,9 +684,9 @@ h1 {
   transform: translateX(-50%) translateY(0);
 }
 
-    footer { text-align: center; padding: 15px; background: rgba(15,23,42,0.9); color: #94a3b8; font-size: 14px; border-top: 1px solid rgba(148,163,184,0.2); }
-    footer a { color: #60a5fa; text-decoration: none; }
-    footer a:hover { color: #93c5fd; }
+    footer { text-align: center; padding: 15px; background: rgba(22,21,42,0.9); color: #b4aec9; font-size: 14px; border-top: 1px solid rgba(180,169,222,0.2); }
+    footer a { color: #a99aff; text-decoration: none; }
+    footer a:hover { color: #c2b8ff; }
 
 #secretStatsTrigger {
   color: inherit;
@@ -742,13 +742,13 @@ h1 {
   top: -9999px;
   width: 650px;
   padding: 32px;
-  background: #0b1120 !important;
-  background-image: linear-gradient(135deg, #0b1120 0%, #1e293b 100%) !important;
+  background: #100e1d !important;
+  background-image: linear-gradient(135deg, #100e1d 0%, #27243f 100%) !important;
   border-radius: 24px;
-  color: #f8fafc !important;
+  color: #f7f4ff !important;
   font-family: var(--font-family, "Cairo", sans-serif);
   direction: rtl;
-  border: 2px solid rgba(59, 130, 246, 0.4);
+  border: 2px solid rgba(124, 92, 255, 0.4);
   box-sizing: border-box;
 }
 
@@ -756,7 +756,7 @@ h1 {
   text-align: center;
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 2px solid rgba(59, 130, 246, 0.25);
+  border-bottom: 2px solid rgba(124, 92, 255, 0.25);
 }
 
 
@@ -773,7 +773,7 @@ h1 {
   align-items: center;
   gap: 12px;
   font-size: 14px;
-  color: #94a3b8;
+  color: #b4aec9;
 }
 
 #export-card .export-meta strong {
@@ -788,13 +788,13 @@ h1 {
 }
 
 #export-card .export-course {
-  background: rgba(30, 41, 59, 0.75) !important;
+  background: rgba(39, 36, 63, 0.75) !important;
   border-radius: 14px;
   padding: 16px;
-  border-right: 5px solid #3b82f6;
-  border-top: 1px solid rgba(148, 163, 184, 0.12);
-  border-left: 1px solid rgba(148, 163, 184, 0.12);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-right: 5px solid #7c5cff;
+  border-top: 1px solid rgba(180, 169, 222, 0.12);
+  border-left: 1px solid rgba(180, 169, 222, 0.12);
+  border-bottom: 1px solid rgba(180, 169, 222, 0.12);
 }
 
 #export-card .export-course-header {
@@ -807,7 +807,7 @@ h1 {
 #export-card .export-course-title {
   font-size: 17px;
   font-weight: 700;
-  color: #f1f5f9 !important;
+  color: #f0ecfa !important;
 }
 
 #export-card .export-course-code {
@@ -828,22 +828,22 @@ h1 {
 }
 
 #export-card .export-badge {
-  background: rgba(15, 23, 42, 0.6) !important;
-  color: #cbd5e1 !important;
+  background: rgba(22, 21, 42, 0.6) !important;
+  color: #d4cfea !important;
   padding: 5px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(180, 169, 222, 0.18);
   white-space: nowrap;
 }
 
 #export-card .no-exam-export {
-  color: #fbbf24 !important;
+  color: #e9b949 !important;
   font-size: 13px;
   font-weight: 600;
-  background: rgba(245, 158, 11, 0.1) !important;
+  background: rgba(217, 159, 53, 0.1) !important;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(217, 159, 53, 0.25);
   text-align: center;
 }
 
@@ -851,8 +851,8 @@ h1 {
   text-align: center;
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  border-top: 1px solid rgba(180, 169, 222, 0.15);
   font-size: 12px;
-  color: #64748b;
+  color: #77718f;
   font-weight: 600;
 }
