@@ -2,31 +2,38 @@
 #run first to generate folders
 import os
 import re
+import sys
 from parsers import parse_subject_line, is_subject_line
+
+# محمل الإعدادات الآمن (بدلاً من runpy.run_path الذي ينفّذ أي كود Python)
+sys.path.insert(0, os.path.dirname(__file__))
+from safe_config import load_config  # noqa: E402
 
 LINES_PER_FILE = 30
 DATA_YEAR = os.environ.get("DATA_YEAR", "").strip()
 if not re.fullmatch(r"\d{4}_\d{4}_[123]", DATA_YEAR):
     raise SystemExit("DATA_YEAR يجب أن يكون بصيغة YYYY_YYYY_1 أو YYYY_YYYY_2 أو YYYY_YYYY_3")
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+
 FOLDERS_OUTPUT_ROOT = os.path.join("foldersData", DATA_YEAR)
-source_dir = os.path.join("txtData", DATA_YEAR)
+source_dir = os.path.join(PROJECT_ROOT, "txtData", DATA_YEAR)
 department_files = [os.path.join(source_dir, name) for name in ("CS.txt", "IT.txt", "IS.txt", "gen.txt")]
 
 
 # بيانات الجدول الخاصة بالسنة/الترم المختار
-import runpy
-
 schedule_path = os.path.join(source_dir, "schedule.py")
 if not os.path.isfile(schedule_path):
     raise SystemExit(f"ملف الجدول غير موجود: {schedule_path}")
 
-schedule_data = runpy.run_path(schedule_path)
 try:
+    schedule_data = load_config(schedule_path)
     raw_exam_schedule = schedule_data["raw_exam_schedule"]
     raw_room_schedule = schedule_data["raw_room_schedule"]
 except KeyError as error:
     raise SystemExit(f"المتغير غير موجود داخل {schedule_path}: {error.args[0]}")
+except Exception as exc:
+    raise SystemExit(f"فشل تحميل ملف الجدول بأمان: {exc}") from exc
 
 
 def clean_filename(name):

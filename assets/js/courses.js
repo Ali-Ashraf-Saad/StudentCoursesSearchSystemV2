@@ -46,7 +46,15 @@ const STORAGE_FILTER = 'courses_filter';
     let prereqToDependents = {};
     let courseDetailsMap = {};
     let courseLocationsMap = {};
-    let completedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_COMPLETED) || '[]'));
+    function readJsonArray(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed.filter(x => typeof x === 'string') : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    let completedSet = new Set(readJsonArray(STORAGE_COMPLETED));
     let realDept = '';
     let courseSearchOptions = [];
     let currentAutocompleteItems = [];
@@ -291,8 +299,8 @@ const STORAGE_FILTER = 'courses_filter';
 
       modalTitle.innerHTML = `
         <span class="modal-title-main">المواد التي تفتحها</span>
-        <span class="modal-title-ar">${arabicName}</span>
-        <span class="modal-title-en">${englishName} (${code})</span>
+        <span class="modal-title-ar">${escapeHTML(arabicName)}</span>
+        <span class="modal-title-en">${escapeHTML(englishName)} (${escapeHTML(code)})</span>
       `;
 
       const pathGroups = {};
@@ -332,19 +340,19 @@ const STORAGE_FILTER = 'courses_filter';
         const courses = pathGroups[pathLabel];
         if (!courses || !courses.length) return;
         total += courses.length;
-        html += `<div class="modal-dept-group"><div class="modal-dept-title">من طريق ${pathLabel} (${courses.length} مواد)</div>`;
+        html += `<div class="modal-dept-group"><div class="modal-dept-title">من طريق ${escapeHTML(pathLabel)} (${courses.length} مواد)</div>`;
         courses.forEach((c, i) => {
           html += `
             <div class="modal-course-item">
               <div class="modal-course-main">
                 <span class="modal-course-num">${i + 1}.</span>
                 <div class="modal-course-names">
-                  <span class="modal-course-name-ar">${c.name}</span>
-                  <span class="modal-course-name-en">${c.english}</span>
+                  <span class="modal-course-name-ar">${escapeHTML(c.name)}</span>
+                  <span class="modal-course-name-en">${escapeHTML(c.english)}</span>
                 </div>
               </div>
               <div class="modal-course-detail">
-                <span>${c.code}</span><span class="year-chip year-${c.year}">سنة ${c.year}</span><span class="term-chip term-${c.term}">ترم ${c.term}</span>
+                <span>${escapeHTML(c.code)}</span><span class="year-chip year-${escapeHTML(c.year)}">سنة ${escapeHTML(c.year)}</span><span class="term-chip term-${escapeHTML(c.term)}">ترم ${escapeHTML(c.term)}</span>
               </div>
             </div>`;
         });
@@ -495,23 +503,23 @@ const STORAGE_FILTER = 'courses_filter';
               // : `<div class="location-prereq empty"><span class="prereq-label">متطلبات:</span> لا توجد</div>`;
             return `
               <div class="search-result-location-row">
-                <span class="search-result-location">الفرقة ${yearText} - ${loc.termLabel || '?'} - ${loc.dept || 'عام'}</span>
+                <span class="search-result-location">الفرقة ${yearText} - ${escapeHTML(loc.termLabel || '?')} - ${escapeHTML(loc.dept || 'عام')}</span>
                 ${prereqHTML}
               </div>`;
           }).join('');
 
           const hasVisibleDependents = getVisibleDependentsCount(course.code) > 0;
           const openBtnHTML = hasVisibleDependents ? 
-            `<button class="open-courses-btn" data-code="${course.code}">يفتح</button>` : '';
+            `<button class="open-courses-btn" data-code="${escapeHTML(course.code)}">يفتح</button>` : '';
 
           html += `
             <div class="search-result-card">
               <div class="search-result-header">
                 <div class="search-result-names">
-                  <div class="search-result-ar">${course.arabic_name || course.name}</div>
-                  <div class="search-result-en">${course.name}</div>
+                  <div class="search-result-ar">${escapeHTML(course.arabic_name || course.name)}</div>
+                  <div class="search-result-en">${escapeHTML(course.name)}</div>
                 </div>
-                <div class="search-result-code">${course.code}</div>
+                <div class="search-result-code">${escapeHTML(course.code)}</div>
               </div>
               <div class="search-result-locations">
                 <span class="search-result-locations-label">موجودة في:</span>
@@ -781,7 +789,9 @@ const STORAGE_FILTER = 'courses_filter';
 
     function saveFilterState() { localStorage.setItem(STORAGE_FILTER, JSON.stringify({ year: yearSelect.value, dept: realDept, term: termSelect.value })); }
     function loadFilterState() {
-      const s = JSON.parse(localStorage.getItem(STORAGE_FILTER) || '{}');
+      let s = {};
+      try { s = JSON.parse(localStorage.getItem(STORAGE_FILTER) || '{}') || {}; } catch (_) { s = {}; }
+      if (typeof s !== 'object' || Array.isArray(s)) s = {};
       if (s.year) yearSelect.value = s.year;
       realDept = s.dept || '';
       termSelect.value = s.term || 'all';
@@ -847,7 +857,7 @@ const STORAGE_FILTER = 'courses_filter';
 
     function formatPrerequisites(codes) {
       if(!codes||!codes.length) return '';
-      return codes.map(c=>{ const co=courseMap[c]; return `<span class="prereq-item">${co?co.arabic_name||co.name:c} (${c})</span>`; }).join(' ');
+      return codes.map(c=>{ const co=courseMap[c]; return `<span class="prereq-item">${escapeHTML(co?co.arabic_name||co.name:c)} (${escapeHTML(c)})</span>`; }).join(' ');
     }
 
     function filterSemesters() {
@@ -947,7 +957,7 @@ const STORAGE_FILTER = 'courses_filter';
         const block=document.createElement('div'); block.className='semester-block';
         const allCompleted = sem.courses.every(c => isCourseCompleted(c.code, semDetails));
         const btnText = allCompleted ? 'مسح الكل' : 'تحديد الكل';
-        block.innerHTML=`<div class="semester-title"><span>${sem.title}</span><button class="select-all-btn">${btnText}</button></div><div class="courses-grid"></div>`;
+        block.innerHTML=`<div class="semester-title"><span>${escapeHTML(sem.title)}</span><button class="select-all-btn">${btnText}</button></div><div class="courses-grid"></div>`;
         const grid=block.querySelector('.courses-grid');
         sem.courses.forEach(course=>{
           const code=course.code, isCompleted=isCourseCompleted(code, semDetails);
@@ -958,13 +968,13 @@ const STORAGE_FILTER = 'courses_filter';
           card.innerHTML=`
             <div class="checkbox-custom">&#10003;</div>
             <div class="course-info">
-              <div class="course-arabic">${course.arabic_name||course.name}</div>
-              <div class="course-code">${code}</div>
-              <div class="course-english">${course.name}</div>
+              <div class="course-arabic">${escapeHTML(course.arabic_name||course.name)}</div>
+              <div class="course-code">${escapeHTML(code)}</div>
+              <div class="course-english">${escapeHTML(course.name)}</div>
               ${getCourseRequirementsHTML(course)}
             </div>
             <span class="completed-badge">&#10003; تم</span>
-            ${hasVisibleDependents?`<button class="open-courses-btn" data-code="${code}">يفتح</button>`:''}
+            ${hasVisibleDependents?`<button class="open-courses-btn" data-code="${escapeHTML(code)}">يفتح</button>`:''}
           `;
           card.addEventListener('click', e=>{ if(!e.target.closest('.open-courses-btn')) toggleCompleted(code,card,course,semDetails); });
           grid.appendChild(card);
@@ -1047,7 +1057,7 @@ const STORAGE_FILTER = 'courses_filter';
     }
 
     function persistAndUpdate(){ localStorage.setItem(STORAGE_COMPLETED, JSON.stringify([...completedSet])); updateOverallProgress(); buildReminders(); }
-    function showToast(m){ toast.innerHTML=m; toast.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>toast.classList.remove('show'),3500); }
+    function showToast(m){ toast.textContent=m; toast.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>toast.classList.remove('show'),3500); }
 
     function highlightCourseCard(completionKey, code) {
       document.querySelectorAll('.course-card.reminder-highlight').forEach(card => {

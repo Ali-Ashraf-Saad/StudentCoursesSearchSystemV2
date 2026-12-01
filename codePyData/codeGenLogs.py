@@ -8,8 +8,9 @@ from pathlib import Path
 # الإعدادات
 # =========================
 
-# توليد داتا تاريخية
-GENERATE_HISTORY = 1 #choose
+# توليد داتا historische — معطّل افتراضياً لتجنّب مسح السجلات reales.
+# فعّله فقط عند الحاجة عبر تشغيل السكريبت بخيار --clear.
+GENERATE_HISTORY = 0
 # تشغيل التوليد اللحظي
 RUN_REALTIME = 0 #choose
 
@@ -225,24 +226,39 @@ def realtime_generation(current_counts, file_names):
 # التشغيل
 # =========================
 
+def parse_args(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description="توليد سجلّات العداد (للتطوير فقط)")
+    parser.add_argument("--clear", action="store_true",
+                        help="مسح ملفات السجلات الحالية قبل التوليد (يُطلب صراحةً)")
+    return parser.parse_args(argv)
+
+
 def main():
+    args = parse_args()
     file_names = get_enabled_files()
 
     if not file_names:
         print("No enabled files found.")
         return
 
-    if GENERATE_HISTORY:
+    # لا يُمسح أي ملف سجل إلّا إذا مرّر المستخدم --clear صراحةً
+    if args.clear:
+        if not GENERATE_HISTORY:
+            print("تنبيه: GENERATE_HISTORY معطّل ولكن --clear تم تمريره — سيتم مسح السجلات فقط.")
+        clear_files(file_names)
+        current_counts = generate_history(file_names)
+    elif GENERATE_HISTORY:
         clear_files(file_names)
         current_counts = generate_history(file_names)
     else:
-        print("History generation is disabled.")
+        print("توليد الداتا التاريخية معطّل. استخدم --clear للمسح والتوليد hand動اً.")
         current_counts = load_current_counts(file_names)
 
     if RUN_REALTIME:
         realtime_generation(current_counts, file_names)
     else:
-        print("Real-time generation is disabled.")
+        print("التشغيل اللحظي معطّل.")
 
 if __name__ == "__main__":
     main()

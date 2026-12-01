@@ -65,7 +65,13 @@
 
       function loadHistory() {
         const raw = localStorage.getItem(HISTORY_KEY);
-        return raw ? JSON.parse(raw) : [];
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
+        } catch (_) {
+          return [];
+        }
       }
       function saveHistory(h) {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
@@ -199,6 +205,18 @@
       function escapeHTML(value) {
         const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
         return String(value ?? "").replace(/[&<>"']/g, (char) => map[char]);
+      }
+
+      function safeHttpUrl(value) {
+        const raw = String(value ?? "").trim();
+        if (!raw) return "";
+
+        try {
+          const url = new URL(raw, window.location.origin);
+          return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+        } catch (_) {
+          return "";
+        }
       }
 
       function formatExamRoomHtml(room) {
@@ -453,8 +471,8 @@
         const student = pinned.student || {};
         const course = pinned.course || {};
         const isUpcomingPinned = isPinnedCourseUpcoming(pinned);
-        const courseTitle = course.driveLink
-          ? `<a href="${escapeHTML(course.driveLink)}" target="_blank" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
+        const courseTitle = safeHttpUrl(course.driveLink)
+          ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
           : `${escapeHTML(course.name)} (${escapeHTML(course.code)})`;
 
         pinnedCourseDiv.style.display = "block";
@@ -869,8 +887,8 @@
               const courseClass = "course-item" + (isUpcoming ? " upcoming" : "");
               const examHtml = buildCourseExamHtml(course);
 
-              const titleHtml = course.driveLink
-                ? `<a href="${escapeHTML(course.driveLink)}" target="_blank" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
+              const titleHtml = safeHttpUrl(course.driveLink)
+                ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
                 : `${escapeHTML(course.name)} (${escapeHTML(course.code)})`;
               const pinned = isPinnedCourse(item, course);
 

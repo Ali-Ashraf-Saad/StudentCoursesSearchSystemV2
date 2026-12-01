@@ -22,7 +22,7 @@
     if (!button) return;
 
     const href = button.dataset.navHref;
-    if (href) {
+    if (href && href.startsWith("/") && !href.startsWith("//")) {
       window.location.href = href;
       return;
     }

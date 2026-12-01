@@ -1,0 +1,43 @@
+/* Shared visual language for the public pages. */
+
+.container > h1 {
+  color: var(--text-main);
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.container > .subtitle {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.visitor-badge,
+.counter {
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.12);
+}
+
+.visitor-badge {
+  color: var(--text-secondary);
+}
+
+button,
+select,
+input {
+  accent-color: var(--primary-blue);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .container > h1 {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+}

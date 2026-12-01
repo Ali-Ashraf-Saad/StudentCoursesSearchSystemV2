@@ -1,9 +1,16 @@
 import os
 import json
 import re
-import runpy
+import sys
 from parsers import parse_student_line, parse_subject_line
-# run second to generate json
+
+# محمل الإعدادات الآمن (بدلاً من runpy.run_path الذي ينفّذ أي كود Python)
+sys.path.insert(0, os.path.dirname(__file__))
+from safe_config import load_config  # noqa: E402
+
+# تعمل التعليمات التالية فقط عند التشغيل المباشر عبر Python (مثلاً RUN.sh)
+# وتتعامل مع المسارات النسبية من جذر المشروع.
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 
 DATA_YEAR = os.environ.get("DATA_YEAR", "").strip()
 if not re.fullmatch(r"\d{4}_\d{4}_[123]", DATA_YEAR):
@@ -23,8 +30,15 @@ rooms_set = set()   # جميع أسماء الغرف فريدة (لـ rooms.json
 
 # عدد السكاشن لكل مادة. يمكن وضع مفتاح خاص بالقسم مثل CS362_CS،
 # وإلا فسيُستخدم المفتاح العام CS362.
-schedule_path = os.path.join('txtData', DATA_YEAR, 'schedule.py')
-schedule_data = runpy.run_path(schedule_path)
+schedule_path = os.path.join(PROJECT_ROOT, 'txtData', DATA_YEAR, 'schedule.py')
+if not os.path.isfile(schedule_path):
+    raise SystemExit(f"ملف الجدول غير موجود: {schedule_path}")
+
+try:
+    schedule_data = load_config(schedule_path)
+except Exception as exc:
+    raise SystemExit(f"فشل تحميل ملف الجدول بأمان: {exc}") from exc
+
 raw_section_schedule = schedule_data.get('raw_section_schedule', {})
 
 def normalize_schedule_key(value):

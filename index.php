@@ -85,11 +85,14 @@ header("Expires: 0");
       content="0"
     />
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+            integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"
+            crossorigin="anonymous"></script>
 
     <link rel="stylesheet" href="/assets/css/variables.css?v=11">
-    <link rel="stylesheet" href="/assets/css/base.css?v=11">
+    <link rel="stylesheet" href="/assets/css/base.css?v=12">
     <link rel="stylesheet" href="/assets/css/index.css?v=24">
+    <link rel="stylesheet" href="/assets/css/components.css?v=1">
     <link rel="stylesheet" href="/assets/css/nav.css?v=22">
   </head>
 
@@ -162,7 +165,7 @@ header("Expires: 0");
     </footer>
 
     <script src="/assets/js/nav.js?v=12"></script>
-    <script src="/assets/js/index.js?v=21"></script>
-    <script src="tour-guide.js?v=0"></script>
+    <script src="/assets/js/index.js?v=22"></script>
+    <script src="tour-guide.js?v=1"></script>
   </body>
 </html>

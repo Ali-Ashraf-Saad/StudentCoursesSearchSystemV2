@@ -1,18 +1,42 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
+"""
+البحث عن طالب في ملفات اللجان (foldersData).
+يحلّ مسار السنة تلقائياً (أحدث سنة متاحة) ما لم يُمرّر --year.
+"""
+import argparse
 import os
 import re
+import sys
 
-FOLDERS = ["foldersData/CS", "foldersData/IT", "foldersData/IS", "foldersData/gen"]
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def resolve_year(year_arg: str | None) -> str:
+    """يُعيد سنةфикация الداتا المطلوبة، أو أحدث سنة متاحة في foldersData/."""
+    folders_root = os.path.join(PROJECT_ROOT, "foldersData")
+    pattern = re.compile(r"^\d{4}_\d{4}_[123]$")
+    years = [d for d in os.listdir(folders_root)
+             if pattern.match(d) and os.path.isdir(os.path.join(folders_root, d))]
+    if not years:
+        raise SystemExit("لا توجد سنوات بيانات متاحة في مجلد foldersData/")
+    years.sort()
+    if year_arg:
+        if year_arg not in years:
+            raise SystemExit(f"مجلد السنة غير موجود: {year_arg}")
+        return year_arg
+    return years[-1]
+
 
 def normalize_text(text):
     text = str(text).strip()
     text = text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
     text = text.replace("ى", "ي").replace("ة", "ه")
     text = text.replace("ـ", "")
-    text = re.sub(r'[\u064B-\u0652]', '', text)  # التشكيل
+    text = re.sub(r'[\u64B-\u652]', '', text)  # التشكيل
     text = re.sub(r'\s+', ' ', text)
     return text.lower().strip()
+
 
 def parse_committee_line(line):
     # مثال: لجنة 1 مدرج 5
@@ -29,6 +53,7 @@ def parse_committee_line(line):
         place_num = (m.group(3) or "").strip()
         return committee_num, place_type, place_num
     return None, None, None
+
 
 def parse_exam_file(filepath):
     """
@@ -76,6 +101,7 @@ def parse_exam_file(filepath):
         "students": students
     }
 
+
 def student_matches(query, student_name, student_id):
     q = normalize_text(query)
     name_n = normalize_text(student_name)
@@ -84,10 +110,11 @@ def student_matches(query, student_name, student_id):
     # تطابق بالاسم الجزئي أو الكامل، أو بالرقم الجزئي أو الكامل
     return (q in name_n) or (q in id_n)
 
-def search_student(query):
+
+def search_student(query, folders):
     matches = []
 
-    for folder in FOLDERS:
+    for folder in folders:
         if not os.path.isdir(folder):
             continue
 
@@ -111,17 +138,19 @@ def search_student(query):
 
     return matches
 
+
+def sort_key(x):
+    subject = x["subject_line"]
+    committee = int(x["committee_num"]) if x["committee_num"] and x["committee_num"].isdigit() else 9999
+    return (subject, committee)
+
+
 def print_results(query, results):
     if not results:
         print("\nلا توجد نتائج مطابقة.")
         return
 
     # ترتيب النتائج حسب اسم المادة ثم اللجنة
-    def sort_key(x):
-        subject = x["subject_line"]
-        committee = int(x["committee_num"]) if x["committee_num"] and x["committee_num"].isdigit() else 9999
-        return (subject, committee)
-
     results = sorted(results, key=sort_key)
 
     print(f"\nتم العثور على {len(results)} نتيجة/نتائج:\n")
@@ -151,7 +180,26 @@ def print_results(query, results):
         print(f"الملف  : {r['filepath']}")
         print("--------------------------------------------------\n")
 
-if __name__ == "__main__":
+
+def main():
+    parser = argparse.ArgumentParser(description="البحث عن طالب في ملفات اللجان")
+    parser.add_argument("--year", help="صيغة YYYY_YYYY_1 (تلقائياً: أحدث سنة).")
+    args = parser.parse_args()
+
+    try:
+        year = resolve_year(args.year)
+    except SystemExit:
+        raise
+    except Exception as exc:  # pragma: no cover - defensive
+        raise SystemExit(f"فشل حلّ مسار السنة: {exc}") from exc
+
+    folders = [os.path.join(PROJECT_ROOT, "foldersData", year, dept)
+               for dept in ["CS", "IT", "IS", "gen"]]
+
     query = input("أدخل اسم الطالب أو الرقم الأكاديمي: ").strip()
-    results = search_student(query)
+    results = search_student(query, folders)
     print_results(query, results)
+
+
+if __name__ == "__main__":
+    main()
