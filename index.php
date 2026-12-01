@@ -94,9 +94,10 @@ header("Expires: 0");
     <link rel="stylesheet" href="/assets/css/index.css?v=24">
     <link rel="stylesheet" href="/assets/css/components.css?v=1">
     <link rel="stylesheet" href="/assets/css/nav.css?v=22">
+    <link rel="stylesheet" href="/assets/css/redesign.css?v=1">
   </head>
 
-  <body>
+  <body class="index-page">
     <nav class="top-nav" aria-label="التنقل الرئيسي">
       <button class="nav-menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="primaryNavLinks">
         <span></span><span></span><span></span>
