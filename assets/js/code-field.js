@@ -15,56 +15,119 @@
     antialias: true,
     powerPreference: "low-power",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.setClearColor(0x000000, 0);
 
-  const amount = window.innerWidth < 700 ? 180 : 280;
-  const positions = new Float32Array(amount * 3);
-  const origins = [];
-  const sizes = new Float32Array(amount);
-  const colors = new Float32Array(amount * 3);
-  const baseColors = [];
-  const blue = new THREE.Color(0x60a5fa);
-  const cyan = new THREE.Color(0x38bdf8);
-  const violet = new THREE.Color(0xa78bfa);
+  const orb = new THREE.Group();
+  scene.add(orb);
 
-  for (let index = 0; index < amount; index += 1) {
-    const x = (Math.random() - 0.5) * 13;
-    const y = (Math.random() - 0.5) * 7;
-    const z = (Math.random() - 0.5) * 4;
-    origins.push({ x, y, z });
-    positions[index * 3] = x;
-    positions[index * 3 + 1] = y;
-    positions[index * 3 + 2] = z;
-    sizes[index] = index % 17 === 0 ? 0.11 : 0.045 + Math.random() * 0.035;
-
-    const color = index % 17 === 0
-      ? violet
-      : index % 5 === 0
-        ? cyan
-        : blue;
-    baseColors.push(color.clone());
-    colors[index * 3] = color.r;
-    colors[index * 3 + 1] = color.g;
-    colors[index * 3 + 2] = color.b;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-  const material = new THREE.PointsMaterial({
-    size: 0.07,
-    sizeAttenuation: true,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.8,
-    depthWrite: false,
-  });
-  scene.add(new THREE.Points(geometry, material));
-
+  const palette = [
+    new THREE.Color(0x60a5fa),
+    new THREE.Color(0x38bdf8),
+    new THREE.Color(0xa78bfa),
+    new THREE.Color(0x34d399),
+  ];
   const pointer = { x: 0, y: 0 };
   const target = { x: 0, y: 0 };
+
+  function createParticleLayer(count, radius, shellDepth, size, opacity, phase) {
+    const positions = new Float32Array(count * 3);
+    const origins = [];
+    const colors = new Float32Array(count * 3);
+
+    for (let index = 0; index < count; index += 1) {
+      const y = 1 - (index / (count - 1)) * 2;
+      const ringRadius = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = Math.PI * (3 - Math.sqrt(5)) * index + phase;
+      const jitter = (Math.random() - 0.5) * shellDepth;
+      const origin = {
+        x: Math.cos(theta) * ringRadius * radius + jitter,
+        y: y * radius + jitter,
+        z: Math.sin(theta) * ringRadius * radius + jitter,
+      };
+      origins.push(origin);
+      positions[index * 3] = origin.x;
+      positions[index * 3 + 1] = origin.y;
+      positions[index * 3 + 2] = origin.z;
+
+      const color = palette[index % palette.length];
+      colors[index * 3] = color.r;
+      colors[index * 3 + 1] = color.g;
+      colors[index * 3 + 2] = color.b;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    const material = new THREE.PointsMaterial({
+      size,
+      sizeAttenuation: true,
+      vertexColors: true,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+    });
+    const points = new THREE.Points(geometry, material);
+    orb.add(points);
+    return { points, positions, origins };
+  }
+
+  const sphere = createParticleLayer(240, 2.25, 0.08, 0.065, 0.62, 0);
+  const innerSphere = createParticleLayer(75, 1.25, 0.04, 0.09, 0.48, 1.8);
+
+  function createOrbit(count, radius, tilt, color, pointSize) {
+    const positions = new Float32Array(count * 3);
+    const origins = [];
+    const colors = new Float32Array(count * 3);
+    const orbitColor = new THREE.Color(color);
+
+    for (let index = 0; index < count; index += 1) {
+      const angle = (index / count) * Math.PI * 2;
+      const origin = {
+        x: Math.cos(angle) * radius,
+        y: Math.sin(angle) * radius * Math.cos(tilt),
+        z: Math.sin(angle) * radius * Math.sin(tilt),
+      };
+      origins.push(origin);
+      positions[index * 3] = origin.x;
+      positions[index * 3 + 1] = origin.y;
+      positions[index * 3 + 2] = origin.z;
+      colors[index * 3] = orbitColor.r;
+      colors[index * 3 + 1] = orbitColor.g;
+      colors[index * 3 + 2] = orbitColor.b;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    const points = new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({
+        size: pointSize,
+        sizeAttenuation: true,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.7,
+        depthWrite: false,
+      })
+    );
+    orb.add(points);
+    return { points, positions, origins };
+  }
+
+  const orbitA = createOrbit(100, 2.95, 0.35, 0x38bdf8, 0.075);
+  const orbitB = createOrbit(82, 3.2, -0.72, 0xa78bfa, 0.06);
+
+  const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.36, 1),
+    new THREE.MeshBasicMaterial({
+      color: 0x60a5fa,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.42,
+    })
+  );
+  orb.add(core);
 
   function resize() {
     const width = canvas.clientWidth || 1;
@@ -79,38 +142,40 @@
     target.y = (event.clientY / window.innerHeight - 0.5) * 2;
   }
 
-  function render(time) {
-    const elapsed = time * 0.00035;
-    pointer.x += (target.x - pointer.x) * 0.04;
-    pointer.y += (target.y - pointer.y) * 0.04;
-
-    for (let index = 0; index < amount; index += 1) {
+  function deform(layer, influenceScale) {
+    const { positions, origins } = layer;
+    for (let index = 0; index < origins.length; index += 1) {
       const origin = origins[index];
-      const dx = origin.x / 6 - pointer.x;
-      const dy = origin.y / 4 - pointer.y;
+      const dx = origin.x / 3.6 - pointer.x;
+      const dy = origin.y / 3.2 - pointer.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      const influence = Math.max(0, 1 - distance / 1.3);
-      const push = reduceMotion ? 0 : influence * influence * 0.42;
-      const ripple = reduceMotion
-        ? 0
-        : Math.sin(distance * 16 - elapsed * 8) * influence * 0.045;
-      const wave = reduceMotion ? 0 : Math.sin(elapsed + index * 0.47) * 0.018;
+      const influence = Math.max(0, 1 - distance / 0.7) * influenceScale;
+      positions[index * 3] = origin.x + dx * influence;
+      positions[index * 3 + 1] = origin.y + dy * influence;
+      positions[index * 3 + 2] = origin.z + influence * 0.8;
+    }
+    layer.points.geometry.attributes.position.needsUpdate = true;
+  }
 
-      positions[index * 3] = origin.x + dx * push;
-      positions[index * 3 + 1] = origin.y + dy * push + wave + ripple;
-      positions[index * 3 + 2] = origin.z + influence * 0.55;
+  function render(time) {
+    const elapsed = time * 0.00025;
+    pointer.x += (target.x - pointer.x) * 0.035;
+    pointer.y += (target.y - pointer.y) * 0.035;
 
-      const color = baseColors[index];
-      const colorBoost = influence * 0.55;
-      colors[index * 3] = Math.min(1, color.r + colorBoost);
-      colors[index * 3 + 1] = Math.min(1, color.g + colorBoost);
-      colors[index * 3 + 2] = Math.min(1, color.b + colorBoost);
+    if (!reduceMotion) {
+      deform(sphere, 0.3);
+      deform(innerSphere, 0.18);
     }
 
-    geometry.attributes.position.needsUpdate = true;
-    geometry.attributes.color.needsUpdate = true;
-    scene.rotation.y += (pointer.x * 0.05 - scene.rotation.y) * 0.02;
-    scene.rotation.x += (-pointer.y * 0.035 - scene.rotation.x) * 0.02;
+    orb.rotation.y += (pointer.x * 0.12 - orb.rotation.y) * 0.02;
+    orb.rotation.x += (-pointer.y * 0.08 - orb.rotation.x) * 0.02;
+    sphere.points.rotation.y = elapsed * 0.16;
+    innerSphere.points.rotation.y = -elapsed * 0.3;
+    orbitA.points.rotation.z = elapsed * 0.35;
+    orbitB.points.rotation.x = elapsed * 0.25;
+    core.rotation.x = elapsed * 0.5;
+    core.rotation.y = -elapsed * 0.7;
+
     renderer.render(scene, camera);
     requestAnimationFrame(render);
   }
