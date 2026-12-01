@@ -7,7 +7,7 @@
   z-index: 1000;
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important; /* توسيط الأزرار في المنتصف */
+  justify-content: center !important;
   padding: 0 clamp(14px, 3vw, 28px) !important;
   background: rgba(15, 23, 42, 0.94);
   border-bottom: 1px solid rgba(96, 165, 250, 0.22);
@@ -120,7 +120,7 @@
 }
 
 .site-title {
-  display: none;
+  display: inline-flex;
   direction: ltr;
   align-items: center;
   gap: 9px;
@@ -135,6 +135,15 @@
   white-space: nowrap;
   flex-shrink: 0;
   transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+@media (min-width: 701px) {
+  .site-title {
+    position: absolute;
+    left: clamp(14px, 3vw, 28px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
 }
 
 .site-title:hover,

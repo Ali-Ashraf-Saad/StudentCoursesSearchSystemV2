@@ -660,6 +660,7 @@ if (isset($_GET['action'])) {
     <link rel="stylesheet" href="/assets/css/variables.css?v=11">
     <link rel="stylesheet" href="/assets/css/base.css?v=12">
     <link rel="stylesheet" href="/assets/css/stats.css?v=13">
+    <link rel="stylesheet" href="/assets/css/components.css?v=1">
     <link rel="stylesheet" href="/assets/css/nav.css?v=22">
 </head>
 <body>
