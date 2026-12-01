@@ -32,9 +32,9 @@
     .visitor-badge {
       text-align: center;
       margin: 0 auto 24px;
-      color: #c8c0b3;
+      color: #94a3b8;
       font-size: 14px;
-      background: rgba(58,56,50,0.5);
+      background: rgba(30,41,59,0.5);
       padding: 4px 16px;
       border-radius: 20px;
       backdrop-filter: blur(4px);
@@ -46,16 +46,16 @@
       gap: 14px;
     }
     .qa-card {
-      background: rgba(58, 56, 50, 0.82);
-      border: 1px solid rgba(200,148,53,0.22);
-      border-right: 5px solid #c89435;
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid rgba(59,130,246,0.22);
+      border-right: 5px solid #3b82f6;
       border-radius: 16px;
       padding: 18px 20px;
       box-shadow: 0 12px 28px rgba(0,0,0,0.22);
     }
     /* كارت الروابط الهامة - تصميم المربعات */
     .links-card {
-      border-right: 5px solid #e7bd55;
+      border-right: 5px solid #fbbf24;
     }
     .links-header {
       display: flex;
@@ -64,12 +64,12 @@
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 16px;
-      color: #e7bd55;
+      color: #fbbf24;
     }
     .links-header svg {
       width: 26px;
       height: 26px;
-      fill: #e7bd55;
+      fill: #fbbf24;
     }
     .links-grid {
       display: flex;
@@ -81,12 +81,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(58, 56, 50, 0.7);
+      background: rgba(30, 41, 59, 0.7);
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 14px;
       padding: 14px 20px;
       text-decoration: none;
-      color: #ebe4d8;
+      color: #e2e8f0;
       font-weight: 600;
       font-size: 15px;
       transition: all 0.25s ease;
@@ -96,29 +96,29 @@
     }
     .link-item i {
       font-size: 1.4rem;
-      color: #e7bd55;
+      color: #fbbf24;
       transition: transform 0.25s;
     }
     .link-item span {
       white-space: nowrap;
     }
     .link-item:hover {
-      background: rgba(200, 148, 53, 0.25);
-      border-color: #e5c27b;
+      background: rgba(59, 130, 246, 0.25);
+      border-color: #60a5fa;
       color: #fff;
       transform: translateY(-4px);
       box-shadow: 0 10px 22px rgba(0,0,0,0.4);
     }
     .link-item:hover i {
       transform: scale(1.2);
-      color: #f0d99c;
+      color: #93c5fd;
     }
 
     .qa-question {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      color: #f5f1e8;
+      color: #f8fafc;
       font-size: 18px;
       font-weight: 700;
       line-height: 1.7;
@@ -131,15 +131,15 @@
       min-width: 30px;
       height: 30px;
       border-radius: 999px;
-      background: rgba(200,148,53,0.18);
-      color: #f0d99c;
+      background: rgba(59,130,246,0.18);
+      color: #93c5fd;
       font-size: 14px;
-      border: 1px solid rgba(229,194,123,0.35);
+      border: 1px solid rgba(96,165,250,0.35);
       flex-shrink: 0;
       margin-top: 3px;
     }
     .qa-answer {
-      color: #d8d0c2;
+      color: #cbd5e1;
       font-size: 15px;
       line-height: 1.9;
       padding-right: 40px;
@@ -152,23 +152,23 @@
     }
     .qa-answer li { margin: 6px 0; }
     .qa-answer a {
-      color: #e5c27b;
+      color: #60a5fa;
       font-weight: 700;
       text-decoration: none;
-      border-bottom: 1px solid rgba(229,194,123,0.45);
+      border-bottom: 1px solid rgba(96,165,250,0.45);
     }
-    .qa-answer a:hover { color: #f0d99c; }
-    strong { color: #efd27d; font-weight: 700; }
+    .qa-answer a:hover { color: #93c5fd; }
+    strong { color: #fcd34d; font-weight: 700; }
     footer {
       text-align: center;
       padding: 15px;
-      background: rgba(38,37,33,0.9);
-      color: #c8c0b3;
+      background: rgba(15,23,42,0.9);
+      color: #94a3b8;
       font-size: 14px;
-      border-top: 1px solid rgba(214,196,159,0.2);
+      border-top: 1px solid rgba(148,163,184,0.2);
     }
-    footer a { color: #e5c27b; text-decoration: none; }
-    footer a:hover { color: #f0d99c; }
+    footer a { color: #60a5fa; text-decoration: none; }
+    footer a:hover { color: #93c5fd; }
 
     @media (max-width: 640px) {
       body { padding-top: var(--nav-height); }
@@ -238,5 +238,5 @@ h1 {
   .link-item {
     width: 100%;
   }
-
+  
 }

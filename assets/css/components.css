@@ -19,7 +19,7 @@
 .counter {
   border: 1px solid var(--border-soft);
   background: var(--surface-1);
-  box-shadow: 0 8px 20px rgba(17, 17, 15, 0.12);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.12);
 }
 
 .visitor-badge {

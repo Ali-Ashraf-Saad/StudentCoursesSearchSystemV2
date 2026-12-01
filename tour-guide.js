@@ -12,7 +12,7 @@
     .tour-highlight {
       position: fixed; z-index: 10000; pointer-events: none;
       box-shadow: 0 0 0 9999px rgba(0,0,0,0.7);
-      border: 3px solid #c89435;
+      border: 3px solid #3b82f6;
       border-radius: 12px;
       box-sizing: content-box;
       will-change: transform, top, left;
@@ -20,8 +20,8 @@
 
     .tour-tooltip {
       position: fixed; z-index: 10001;
-      background: #3a3832; color: #ebe4d8;
-      border: 2px solid rgba(200,148,53,0.6);
+      background: #1e293b; color: #e2e8f0;
+      border: 2px solid rgba(59,130,246,0.6);
       border-radius: 20px; padding: 22px 24px;
       max-width: 380px; text-align: right;
       direction: rtl; font-family: 'Cairo', sans-serif;
@@ -34,30 +34,30 @@
     .tour-tooltip.active { opacity: 1; transform: translateY(0); }
 
     .tour-tooltip h4 {
-      margin: 0 0 10px; color: #e5c27b; font-size: 19px;
+      margin: 0 0 10px; color: #60a5fa; font-size: 19px;
       display: flex; align-items: center; gap: 8px;
     }
-    .tour-tooltip p { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: #d8d0c2; }
+    .tour-tooltip p { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: #cbd5e1; }
 
     .tour-buttons {
       display: flex; justify-content: space-between; align-items: center;
     }
-    .tour-step-count { font-size: 12px; color: #8f887e; }
-
+    .tour-step-count { font-size: 12px; color: #64748b; }
+    
     .tour-nav-btns {
       display: flex; gap: 12px; /* المسافة بين الزرين */
     }
 
     .tour-btn {
-      background: rgba(200,148,53,0.15); border: 1px solid rgba(200,148,53,0.5);
-      color: #e5c27b; font-size: 14px; font-weight: 600;
+      background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.5);
+      color: #60a5fa; font-size: 14px; font-weight: 600;
       padding: 10px 22px; border-radius: 12px; cursor: pointer;
       transition: 0.2s;
     }
-    .tour-btn:hover { background: rgba(200,148,53,0.3); }
+    .tour-btn:hover { background: rgba(59,130,246,0.3); }
     .tour-btn.skip {
       background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.5);
-      color: #e58f89;
+      color: #f87171;
     }
     .tour-btn.skip:hover { background: rgba(239,68,68,0.25); }
 
@@ -83,9 +83,9 @@
       left: 30px;
       width: 50px;
       height: 50px;
-      background: rgba(200,148,53,0.15);
-      border: 2px solid rgba(200,148,53,0.7);
-      color: #e5c27b;
+      background: rgba(59,130,246,0.15);
+      border: 2px solid rgba(59,130,246,0.7);
+      color: #60a5fa;
       border-radius: 50%;
       font-size: 24px;
       font-weight: bold;
@@ -107,9 +107,9 @@
       pointer-events: auto;
     }
     .back-to-top:hover {
-      background: rgba(200,148,53,0.35);
+      background: rgba(59,130,246,0.35);
       transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(200,148,53,0.3);
+      box-shadow: 0 12px 30px rgba(59,130,246,0.3);
     }
   `;
   document.head.appendChild(style);
@@ -157,13 +157,13 @@
       { selector: '.nav-btn[data-nav-href*="courses"], .nav-btn[onclick*="goCourses"]', title: 'صفحة المقررات', desc: 'الإطلاع على مواد الفرق بكل التخصصات ومتابعة وتحديد ما أنجزته.', position: 'bottom', mobileMenu: 'open' },
       { selector: '.nav-btn[data-nav-href*="qa"], .nav-btn[onclick*="goQA"], .nav-btn[onclick*="goQa"], a[href*="qa.html"], a[href*="qa"]', title: 'سؤال وجواب', desc: 'هنا ستجد أشهر الأسئلة التي يسأل عنها الطالب، مع إجابات مختصرة وواضحة تساعدك بسرعة مع أهم الروابط التي ستحتاجها.', position: 'bottom', mobileMenu: 'open' },
       { selector: '.nav-btn[data-nav-href*="gpa"], .nav-btn[onclick*="goGPA"]',title: 'حاسبة المعدل التراكمي',desc: 'احسب معدلك الفصلي والتراكمي بسهولة بأكثر من طريقة، وتابع تقدمك الأكاديمي مع رسوم بيانية ومعلومات حسب وضعك.',position: 'bottom', mobileMenu: 'open'},
-      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#e7bd55;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top', mobileMenu: 'close' }
+      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#fbbf24;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top', mobileMenu: 'close' }
     ];
   } else if (isQA) {
     steps = [
       { selector: '.links-card', title: 'روابط مهمة ومفيدة', desc: 'هذه أكثر  الروابط التي يسأل عنها الطالب، والموقع على GitHub.', position: 'bottom' },
       { selector: '.qa-card:has(.qa-question)', title: 'سؤال وجواب', desc: 'هذه أشهر الأسئلة التي يسأل عنها الطالب.', position: 'bottom' },
-      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#e7bd55;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top' }
+      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#fbbf24;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top' }
     ];
   } else if (isCourses) {
     steps = [
@@ -174,13 +174,13 @@
       { selector: '.select-all-btn:first-child', title: 'تحديد الكل', desc: 'اضغط هذا الزر لتحديد جميع مواد هذا الترم كمكتملة دفعة واحدة (أو مسحها إن كانت مكتملة).', position: 'top', mobilePosition: 'bottom', fallbackSelector: '.semester-block:first-child .select-all-btn' },
       { selector: '.open-courses-btn:first-child', title: 'زر "يفتح"', desc: 'اضغط هذا الزر لترى جميع المواد التي تعتمد على هذه المادة كمتطلب سابق.', position: 'left', mobilePosition: 'bottom', fallbackSelector: '.open-courses-btn' },
       { selector: '#reminderSection', title: 'تذكير المواد المتبقية', desc: 'ملخص سريع للمواد غير المكتملة في كل فرقة، يساعدك على التخطيط.', position: 'top' },
-      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#e7bd55;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top' }
+      { selector: 'footer a', title: 'تواصل معي', desc: 'لأي مشكلة أو اقتراح أو سؤال، اضغط هنا. <br><small style="color:#fbbf24;">تذكير: جرّب تحديث الصفحة إذا واجهت خطأ.</small>', position: 'top' }
     ];
   } else if (isGPA) {
     steps = [
       { selector: 'h1', title: 'حاسبة الـ GPA', desc: 'احسب معدلك الفصلي والتراكمي وفق طرق إدخال متعددة، وتابع ملخص الترمات ووضعك الأكاديمي.', position: 'bottom' },
       { selector: '.term-card:first-child .term-header', title: 'إدارة الترم', desc: 'اضغط هنا لفتح أو طي الترم، ويمكنك الضغط على اسم "ترم 1" لتغيير اسمه (مثلاً: صيفي، الترم الأول..).', position: 'bottom', fallbackSelector: '.term-card' },
-      { selector: '.term-card:first-child .radio-group', title: 'طريقة الحساب', desc: 'مرونة كاملة! اختر الطريقة الأنسب لك: إما إدخال المعدل الفصلي الجاهز، أو إضافة المواد واختيار التقدير، أو إدخال الدرجة من 100 وكل الطريق تُؤدي لنفس النتيجة،  <br><small style="color:#e7bd55;">ملاحظة: لا تُدخِل مواد بـ 0 ساعة أو تحسبها في عدد المواد المسجلة فهي لا تؤثر (مثل قضايا مجتمعية).</small>', position: 'bottom', fallbackSelector: '.radio-group' },
+      { selector: '.term-card:first-child .radio-group', title: 'طريقة الحساب', desc: 'مرونة كاملة! اختر الطريقة الأنسب لك: إما إدخال المعدل الفصلي الجاهز، أو إضافة المواد واختيار التقدير، أو إدخال الدرجة من 100 وكل الطريق تُؤدي لنفس النتيجة،  <br><small style="color:#fbbf24;">ملاحظة: لا تُدخِل مواد بـ 0 ساعة أو تحسبها في عدد المواد المسجلة فهي لا تؤثر (مثل قضايا مجتمعية).</small>', position: 'bottom', fallbackSelector: '.radio-group' },
       { selector: '.terms-actions', title: 'إضافة وترتيب الترمات', desc: 'أضف المزيد من الترمات من هنا، أو فعّل وضع الترتيب (↕) لسحب وإفلات الترمات لتعديل ترتيبها بكل سهولة.', position: 'top' },
       { selector: '.bottom-bar', title: 'حساب وعرض النتيجة', desc: 'عند الانتهاء، اضغط على "أعرض النتيجة" لرؤية التراكمي النهائي، تفاصيل وضعك الأكاديمي للترم القادم، والرسوم البيانية لمستواك  .', position: 'top' }
     ];
@@ -254,11 +254,11 @@
       const overlapY = Math.max(0, Math.min(constrainedTop + tipHeight, rect.bottom) - Math.max(constrainedTop, rect.top));
       const overlapX = Math.max(0, Math.min(constrainedLeft + tipWidth, rect.right) - Math.max(constrainedLeft, rect.left));
       const overlapPenalty = overlapX > 0 && overlapY > 0 ? (overlapX * overlapY) / 100 : 0;
-
+      
       const score = 2000 - (topDiff + leftDiff) * 2 - overlapPenalty;
       if (constrainedTop === p.top && constrainedLeft === p.left) {
         best = { top: p.top, left: p.left, pos };
-        break;
+        break; 
       }
       if (score > bestScore) {
         bestScore = score;

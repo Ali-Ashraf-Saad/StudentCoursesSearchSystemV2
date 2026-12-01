@@ -472,7 +472,7 @@
         const course = pinned.course || {};
         const isUpcomingPinned = isPinnedCourseUpcoming(pinned);
         const courseTitle = safeHttpUrl(course.driveLink)
-          ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#e5c27b;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
+          ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
           : `${escapeHTML(course.name)} (${escapeHTML(course.code)})`;
 
         pinnedCourseDiv.style.display = "block";
@@ -888,7 +888,7 @@
               const examHtml = buildCourseExamHtml(course);
 
               const titleHtml = safeHttpUrl(course.driveLink)
-                ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#e5c27b;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
+                ? `<a href="${escapeHTML(safeHttpUrl(course.driveLink))}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:none;">${escapeHTML(course.name)} (${escapeHTML(course.code)})</a>`
                 : `${escapeHTML(course.name)} (${escapeHTML(course.code)})`;
               const pinned = isPinnedCourse(item, course);
 
@@ -1113,7 +1113,7 @@
           </div>`;
 
         html2canvas(exportCard, {
-          backgroundColor: "#1a1916",
+          backgroundColor: "#0b1120",
           scale: 2,
           useCORS: true,
           logging: false,

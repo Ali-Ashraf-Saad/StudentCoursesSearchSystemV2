@@ -31,25 +31,25 @@ $logFiles = [
         'file' => LOGS_DIR . '/course.jsonl',
         'title' => 'زيارات المقررات',
         'icon' => 'fa-book-open',
-        'color' => '#c89435'
+        'color' => '#3b82f6'
     ],
     'qa' => [
         'file' => LOGS_DIR . '/qa.jsonl',
         'title' => 'زيارات سؤال وجواب',
         'icon' => 'fa-comments',
-        'color' => '#75c2a0'
+        'color' => '#10b981'
     ],
     'users' => [
         'file' => LOGS_DIR . '/users.jsonl',
         'title' => 'عمليات بحث الطلاب',
         'icon' => 'fa-magnifying-glass',
-        'color' => '#d8a646'
+        'color' => '#f59e0b'
     ],
     'gpa' => [
         'file' => LOGS_DIR . '/gpa.jsonl',
         'title' => 'استخدام حاسبة المعدل',
         'icon' => 'fa-calculator',
-        'color' => '#b4863c'
+        'color' => '#8b5cf6'
     ]
 ];
 
