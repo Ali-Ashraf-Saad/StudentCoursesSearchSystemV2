@@ -106,7 +106,9 @@ let termCounter = 0;
         termCounter = 0;
 
         if (saved) {
-            const termsData = JSON.parse(saved);
+            let termsData;
+            try { termsData = JSON.parse(saved); } catch (_) { termsData = null; }
+            if (!Array.isArray(termsData)) { addTerm(); return; }
 
             if (termsData.length === 0) { addTerm(); return; }
 

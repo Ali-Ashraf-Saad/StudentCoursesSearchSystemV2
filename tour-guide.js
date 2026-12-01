@@ -167,7 +167,7 @@
     ];
   } else if (isCourses) {
     steps = [
-      { selector: '.search-section', title: 'البحث السريع', desc: 'ابحث عن أي مادة بالاسم العربي، الإنجليزي، أو الكود. البحث مرن ويتجاهل الأخطاء الإملائية الشائعة.', position: 'bottom' },
+      { selector: '.search-section', title: 'البحث السريع', desc: 'ابحث عن أي مادة بالاسم العربي، الإنجليزي، أو الكود. البحث يتجاهل اختلافات الكتابة الشائعة.', position: 'bottom' },
       { selector: '.filters', title: 'اختر الفرقة والقسم', desc: 'حدد الفرقة والقسم والترم لتصفية المواد التي تهمك.', position: 'bottom' },
       { selector: '#fillPreviousBtn', title: 'المواد السابقة تلقائياً', desc: 'بنقرة واحدة تُكمل كل مواد السنوات الماضية لتوفير الوقت.', position: 'bottom' },
       { selector: '.course-card:first-child', title: 'أكمل المواد', desc: 'بعد اختيار الفلتر، ستظهر المواد هنا. <b>اضغط على أي مادة</b> لتحديدها كمكتملة (ستتحول للخضراء).', position: 'top', fallbackSelector: '#coursesContainer' },
@@ -178,7 +178,7 @@
     ];
   } else if (isGPA) {
     steps = [
-      { selector: '.header-section h1, .header-section', title: 'حاسبة الـ GPA', desc: 'صُممت هذه الحاسبة خصيصًا لطلاب الكلية وفقًا للائحة وطريقة حساب ابن الهيثم. بعد تجربة العديد من المواقع واكتشاف أخطاء متكررة في حساب المواد الراسبة أو المُعادة مثلا، جمعنا أفضل المميزات في مكان واحد لنقدم تجربة أسهل، أدق، وأقرب لما يتم احتسابه فعليًا داخل الكلية.', position: 'bottom' },
+      { selector: 'h1', title: 'حاسبة الـ GPA', desc: 'احسب معدلك الفصلي والتراكمي وفق طرق إدخال متعددة، وتابع ملخص الترمات ووضعك الأكاديمي.', position: 'bottom' },
       { selector: '.term-card:first-child .term-header', title: 'إدارة الترم', desc: 'اضغط هنا لفتح أو طي الترم، ويمكنك الضغط على اسم "ترم 1" لتغيير اسمه (مثلاً: صيفي، الترم الأول..).', position: 'bottom', fallbackSelector: '.term-card' },
       { selector: '.term-card:first-child .radio-group', title: 'طريقة الحساب', desc: 'مرونة كاملة! اختر الطريقة الأنسب لك: إما إدخال المعدل الفصلي الجاهز، أو إضافة المواد واختيار التقدير، أو إدخال الدرجة من 100 وكل الطريق تُؤدي لنفس النتيجة،  <br><small style="color:#fbbf24;">ملاحظة: لا تُدخِل مواد بـ 0 ساعة أو تحسبها في عدد المواد المسجلة فهي لا تؤثر (مثل قضايا مجتمعية).</small>', position: 'bottom', fallbackSelector: '.radio-group' },
       { selector: '.terms-actions', title: 'إضافة وترتيب الترمات', desc: 'أضف المزيد من الترمات من هنا، أو فعّل وضع الترتيب (↕) لسحب وإفلات الترمات لتعديل ترتيبها بكل سهولة.', position: 'top' },

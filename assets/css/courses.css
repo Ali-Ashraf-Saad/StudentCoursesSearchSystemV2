@@ -1,37 +1,16 @@
-/* --- نفس التنسيقات السابقة كاملة --- */
     * { box-sizing: border-box; }
     body {
-      font-family: "Cairo", sans-serif;
-      background: linear-gradient(135deg, #0f172a, #020617);
-      color: #fff; margin: 0; padding: 0; min-height: 100vh;
-      display: flex; flex-direction: column; padding-top: 70px;
-      scrollbar-width: thin; scrollbar-color: #3b82f6 #1e293b;
+      font-family: var(--font-family);
+      background: var(--bg-gradient);
+      color: var(--text-main); margin: 0; padding: 0; min-height: 100vh;
+      display: flex; flex-direction: column; padding-top: var(--nav-height);
+      scrollbar-width: thin; scrollbar-color: var(--primary-blue) var(--surface-3);
     }
     body.no-scroll { overflow: hidden; }
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #1e293b; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 8px; transition: background 0.2s; }
-    ::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
-
-    .top-nav {
-      position: fixed; top: 0; left: 0; width: 100%;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px);
-      display: flex; justify-content: center; align-items: center; gap: 20px;
-      padding: 10px 20px; z-index: 1000;
-      box-shadow: 0 2px 15px rgba(0,0,0,0.5);
-      border-bottom: 1px solid rgba(59,130,246,0.3);
-    }
-    .nav-btn {
-      display: flex; align-items: center; gap: 8px;
-      background: transparent; border: none; color: #e2e8f0;
-      font-family: "Cairo", sans-serif; font-size: 16px; font-weight: 600;
-      cursor: pointer; padding: 8px 16px; border-radius: 10px;
-      transition: background 0.3s, color 0.3s, transform 0.2s;
-    }
-    .nav-btn svg { width: 24px; height: 24px; fill: currentColor; transition: transform 0.25s; }
-    .nav-btn:hover { background: rgba(59,130,246,0.2); color: #60a5fa; transform: translateY(-2px); }
-    .nav-btn:hover svg { transform: scale(1.1); }
-    .nav-btn:active { transform: scale(0.96); }
+    ::-webkit-scrollbar-track { background: var(--surface-3); border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 8px; transition: background 0.2s; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--dark-blue); }
 
     .container { max-width: 800px; margin: auto; padding: 18px 20px 40px; flex: 1; width: 100%; }
     h1 { text-align: center; margin: 8px 0 12px; font-weight: 650; }

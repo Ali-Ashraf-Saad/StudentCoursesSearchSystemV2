@@ -14,6 +14,55 @@ $uri     = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
 $qs      = $_SERVER['QUERY_STRING'] ?? '';
 $docRoot = rtrim($_SERVER['DOCUMENT_ROOT'], '/\\');
 
+// ════════════════════════════════════════════════════════════════════════════
+// 0. حظر المسارات الحساسة (دفاع في العمق للخادم المدمج الذي لا يعالج .htaccess)
+//    sensitive-path blocking (defense in depth; Apache gets the same via .htaccess)
+// ════════════════════════════════════════════════════════════════════════════
+$uriLower = ltrim(strtolower($uri), '/');
+
+// ملفات ومجلدات مخفية (.git, .env, إلخ)
+if (preg_match('#(^|/)\.#', $uriLower)) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'Forbidden';
+    exit;
+}
+
+// مجلدات غير عامة
+$nonPublic = ['draft/', 'txtdata/', 'foldersdata/', 'codepydata/', 'getinfo/',
+              'counterfiles/logs/', 'counterfiles/stats_cache/', 'counterfiles/ratelimit/'];
+foreach ($nonPublic as $prefix) {
+    if (strpos($uriLower, $prefix) === 0) {
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'Forbidden';
+        exit;
+    }
+}
+
+// امتدادات حساسة لا تُقدّم
+$forbiddenExt = ['.py', '.sh', '.pyc', '.pyo', '.md', '.jsonl', '.log', '.sql',
+                 '.bak', '.old', '.orig', '.save', '.swp', '.ini', '.yml', '.yaml',
+                 '.lock', '.txt', '.csv', '.pdf', '.xlsx'];
+$ext = strrchr($uriLower, '.');
+if ($ext !== false && in_array($ext, $forbiddenExt, true)) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'Forbidden';
+    exit;
+}
+
+// بيانات الطلاب: اسمح فقط بـ subjects.json
+if (preg_match('#^data/#', $uriLower) && $uriLower !== 'data/subjects.json') {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'Forbidden';
+    exit;
+}
+
+// robots.txt يُسمح به دائماً
+// (لا حاجة لحظره)
+
 
 // ════════════════════════════════════════════════════════════════════════════
 // 1. حذف أي Query String من الصفحة الرئيسية → إعادة توجيه 301
