@@ -661,7 +661,7 @@ if (isset($_GET['action'])) {
     <link rel="stylesheet" href="/assets/css/base.css?v=12">
     <link rel="stylesheet" href="/assets/css/stats.css?v=13">
     <link rel="stylesheet" href="/assets/css/components.css?v=1">
-    <link rel="stylesheet" href="/assets/css/nav.css?v=22">
+    <link rel="stylesheet" href="/assets/css/nav.css?v=23">
 </head>
 <body>
   <nav class="top-nav" aria-label="التنقل الرئيسي">

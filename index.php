@@ -93,7 +93,7 @@ header("Expires: 0");
     <link rel="stylesheet" href="/assets/css/base.css?v=12">
     <link rel="stylesheet" href="/assets/css/index.css?v=24">
     <link rel="stylesheet" href="/assets/css/components.css?v=1">
-    <link rel="stylesheet" href="/assets/css/nav.css?v=22">
+    <link rel="stylesheet" href="/assets/css/nav.css?v=23">
   </head>
 
   <body>

@@ -120,7 +120,7 @@
 }
 
 .site-title {
-  display: inline-flex;
+  display: none;
   direction: ltr;
   align-items: center;
   gap: 9px;
