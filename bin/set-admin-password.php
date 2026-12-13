@@ -6,7 +6,7 @@
  *   php bin/set-admin-password.php     # يطلب إدخال كلمة المرور ويحفظها في config.php
  *   php bin/set-admin-password.php --force   # الكتابة فوق config.php إذا كان موجوداً
  *
- *сценарий ينشئ config.php بالصيغة التالية:
+ * ينشئ config.php بالصيغة التالية:
  *   return [
  *       'auth_enabled'          => true,
  *       'admin_password_hash' => '<هاش كلمة المرور>',
